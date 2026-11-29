@@ -4,6 +4,7 @@ import json
 from lxml import html
 from PIL import Image
 from showroom import render_shop
+from customer_care import EYE_CARE_PHOTOS
 from shapes import shape_guide
 from seo import page_head, shop_entity, write_sitemap
 
@@ -161,6 +162,8 @@ editorial = [
  ('The masked Guy','Light and refraction','https://www.pexels.com/photo/4037164/'),
 ]
 lab_sources = [('Lake','1470770841072-f978cf4d019e'),('City street','1519501025264-65ba15a82390'),('Laptop','1496181133206-80ce9b88a853')]
+editorial.extend((author, alt, f'https://www.pexels.com/photo/{photo_id}/')
+                 for alt, author, photo_id in EYE_CARE_PHOTOS.values())
 credit_body = '<main id="main" class="credit-page section"><div class="sheet"><p class="eyebrow">Optical Planet</p><h1>Photo <em>credits.</em></h1><h2>Studio frame photographs</h2><p>'+credits.xpath('//main//p[contains(normalize-space(.), "Wikimedia Commons")]')[0].text_content().strip()+'</p>'+lists[0]
 credit_body += '<h2>Frame photography</h2><p>Stock photographs illustrate frame shapes and materials. Shop photographs and catalogue sheets are supplied by Optical Planet.</p>'+lists[1]
 credit_body += '''<h2>Featured sunglasses</h2><p>The carousel photographs have been cropped and their backgrounds removed. Each edited photograph uses the licence listed alongside its source.</p><ul>

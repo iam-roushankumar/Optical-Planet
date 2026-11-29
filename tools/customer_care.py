@@ -71,11 +71,33 @@ care_entry = '''
 AOA = 'https://www.aoa.org/healthy-eyes/eye-and-vision-conditions/computer-vision-syndrome'
 NEI = 'https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/keep-your-eyes-healthy'
 CDC = 'https://www.cdc.gov/contact-lenses/prevention/index.html'
-DRIVING = 'https://www.college-optometrists.org/news/2023/october/wear-glasses-night-driving'
+DRIVING = 'https://lookafteryoureyes.org/eye-care/driving-and-vision/'
 SPECS = 'https://www.zeiss.com/vision-care/en/eye-health-and-care/health-prevention/how-should-i-take-care-of-my-prescription-spectacle-lenses.html'
 EXERCISES = 'https://aapos.org/browse/glossary/entry?GlossaryKey=3f124f4e-dd18-4562-9db0-62b41097e02b'
 FLASHES = 'https://www.nhs.uk/symptoms/floaters-and-flashes-in-the-eyes/'
 VISION_LOSS = 'https://www.nhs.uk/conditions/vision-loss/'
+CASE_CARE = 'https://www.cdc.gov/contact-lenses/about/about-cleaning-disinfecting-and-storing-contact-lenses.html'
+DRY_EYE = 'https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye'
+CHILD_VISION = 'https://aapos.org/browse/glossary/entry?GlossaryKey=5a4b08de-551a-441e-b79f-23f5bb864d6a'
+EYE_EXAM = 'https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam'
+
+# The same records supply image descriptions and photography credits.
+EYE_CARE_PHOTOS = {
+    'screen-work': ('A developer working at two monitors with a keyboard in front of him', 'Zayed Hossain', 36706460),
+    'studying': ('A student reading an open book beside a desk lamp', 'Kaboompics', 5852300),
+    'outdoors': ('A woodworker wearing clear protective glasses at a workbench', 'Tima Miroshnichenko', 6790940),
+    'driving': ('A driver looking through the windscreen at the road ahead', 'Lachlan Ross', 7084295),
+    'spectacles': ('Hands gently wiping a spectacle lens with a blue cloth', 'Kaboompics', 4736085),
+    'lens-case': ('An open two-well contact lens case beside a solution bottle', 'Nataliya Vaitkevich', 5843350),
+}
+
+
+def care_photo(key):
+    alt, _, _ = EYE_CARE_PHOTOS[key]
+    path = 'images/eye-care/' + key
+    return f'''<img src="{path}.webp" srcset="{path}-480.webp 480w, {path}.webp 960w"
+      sizes="auto, (max-width: 900px) 92vw, (max-width: 1536px) 45vw, 690px" width="960" height="720"
+      alt="{escape(alt, quote=True)}" loading="lazy" decoding="async">'''
 
 
 def contact_lens_page():
@@ -130,14 +152,15 @@ def routines():
         tabs.append(f'<a href="#{key}" id="choose-{key}">{label}</a>')
         items = ''.join(f'<li><strong>{step}</strong><p>{copy}</p></li>' for step, copy in steps)
         panels.append(f'''<article class="routine-panel" id="{key}">
+            <div class="routine-photo">{care_photo(key)}</div><div class="routine-copy">
             <p class="routine-audience">{audience}</p><h3>{title}</h3>
-            <ol class="habit-steps">{items}</ol>{source(publisher, url)}</article>''')
+            <ol class="habit-steps">{items}</ol>{source(publisher, url)}</div></article>''')
     return f'''<section class="shop-section" id="routines" aria-labelledby="routine-heading">
-      <div class="shop-wrap routine-layout"><div class="routine-choice">
-        <p class="shop-overline">Lifestyle guide</p><h2 id="routine-heading">What fills <em>your day?</em></h2>
-        <div class="routine-links" aria-label="Choose your daily routine">{''.join(tabs)}</div>
+      <div class="shop-wrap"><div class="routine-choice">
+        <div><p class="shop-overline">Lifestyle guide</p><h2 id="routine-heading">What fills <em>your day?</em></h2></div>
+        <div><div class="routine-links" aria-label="Choose your daily routine">{''.join(tabs)}</div>
         <label class="care-check" id="remember-control" hidden><input type="checkbox" id="remember-routine"> Remember my choice on this device</label>
-      </div><div class="routine-pages">{''.join(panels)}</div></div></section>'''
+      </div></div><div class="routine-pages">{''.join(panels)}</div></div></section>'''
 
 
 break_tool = '''
@@ -156,20 +179,45 @@ break_tool = '''
 </div></section>'''
 
 
+def eyewear_guides():
+    return f'''<section class="shop-section eyewear-care" id="eyewear-care" aria-labelledby="eyewear-heading"><div class="shop-wrap">
+      <div class="eyewear-heading"><h2 id="eyewear-heading">Glasses &amp; <em>contact lens care.</em></h2>
+        <a class="counter-link" href="index.html#care-counter">Ask about care supplies <span aria-hidden="true">↗</span></a></div>
+      <div class="eyewear-guides">
+        <article id="clean-spectacles"><div class="care-guide-photo">{care_photo('spectacles')}</div>
+          <h3>Clean a smudged pair of glasses</h3><ol>
+          <li><strong>Lift off the grit.</strong> Rinse dusty spectacle lenses under lukewarm running water. Rubbing a dusty lens with your shirt can drag grit across the coating.</li>
+          <li><strong>Wipe with a clean cloth.</strong> Use a clean microfibre lens cloth on both sides. For oily marks, use a cleaner suitable for your lens coating.</li>
+          <li><strong>Check the cloth.</strong> If it keeps leaving streaks, switch to a clean one. On the go, use an individually wrapped wipe labelled for spectacle lenses.</li>
+          </ol>{source('ZEISS guide to cleaning spectacles', SPECS)}
+        </article>
+        <article id="clean-lens-case"><div class="care-guide-photo">{care_photo('lens-case')}</div>
+          <h3>Clean a reusable contact lens case</h3><p>For a standard case used with multipurpose disinfecting solution. Peroxide systems need their own case and instructions.</p><ol>
+          <li><strong>Start fresh.</strong> After putting in your lenses, empty the old solution. With clean, dry hands, rub and rinse the case with fresh contact lens solution. Keep tap water away.</li>
+          <li><strong>Let it air-dry.</strong> Dry the case with a clean tissue, then leave it upside down on a fresh tissue with the lids off.</li>
+          <li><strong>Set a replacement reminder.</strong> Replace the case at least every three months. Write the date on the new case or set a reminder on your phone.</li>
+          </ol>{source('CDC guide to cleaning and storage', CASE_CARE)} · {source('CDC contact lens habits', CDC)}
+        </article>
+      </div></div></section>'''
+
+
 def daily_habits():
     topics = [
-        ('glasses-care', 'How do I clean my spectacles?', 'Rinse away loose dust with lukewarm water. Use a clean microfibre cloth and a cleaner approved for your coating. On the go, use a wipe labelled for spectacle lenses. Keep keys and glasses in separate pockets.', 'ZEISS spectacle care', SPECS),
+        ('glasses-care', 'How do I keep my spectacles clean on the go?', 'Carry a clean microfibre cloth in your glasses case. If the lenses are dusty, rinse away grit before wiping. A wrapped spectacle wipe can help with smudges. Put your glasses back in their case before dropping them into a bag with keys.', 'Step-by-step spectacle cleaning guide', '#clean-spectacles'),
         ('contact-care', 'How do I care for contact lenses?', 'Wash and dry your hands before touching your lenses. Take them out before swimming or showering. Sleep in them only if your eye care professional has prescribed overnight wear. Keep all water away from lenses and cases. Use fresh disinfecting solution for reusable lenses. Throw daily disposables away after use. If an eye becomes red or painful, remove the lens and contact an eye care professional promptly.', 'CDC contact lens care', CDC),
         ('eye-exercises', 'Can eye exercises change my spectacle power?', 'Looking into the distance and blinking can ease the discomfort of prolonged close work. These habits cannot reverse short-sightedness or replace prescription glasses. An eye specialist may prescribe specific exercises for an eye coordination problem.', 'AAPOS guide to vision therapy', EXERCISES),
         ('sun-care', 'What should I look for in sunglasses?', 'Check the label for 99–100% UVA and UVB protection. Choose a frame that covers the area around your eyes. A dark tint alone tells you little about UV protection.', 'National Eye Institute', NEI),
         ('eye-checks', 'When should I get my eyes checked?', 'If your usual glasses leave the board, road signs or reading print blurry, ask about a power check. Ask an eye doctor how often you need a full eye health exam, especially if you have diabetes or a family history of eye disease.', 'National Eye Institute', NEI),
+        ('office-dryness', 'My eyes feel gritty in the office. What can I change?', 'Try turning the fan or air-conditioning vent away from your face. Take a screen break between tasks. A humidifier can help if the room air is very dry. If the gritty feeling keeps returning or makes reading difficult, tell an eye care professional when and where it happens.', 'National Eye Institute guide to dry eye', DRY_EYE),
+        ('children-vision', 'What if my child holds books very close?', 'Notice whether they also squint at the board or move closer to see things across the room. Ask their teacher what they notice and share the examples with an eye doctor. Children can get used to a blurry view and may never mention it. An eye exam can check how clearly each eye sees.', 'AAPOS guide to focusing problems in children', CHILD_VISION),
+        ('dilated-exam', 'What does a dilated eye exam check?', 'A power check measures the lenses you need to see clearly. During a dilated exam, an eye doctor uses drops to widen your pupils and examine the inside of your eyes for signs of disease. Ask how long your vision might be blurry afterwards and arrange a ride home if you’re having dilation.', 'National Eye Institute guide to a dilated exam', EYE_EXAM),
     ]
     answers = ''.join(f'''<details id="{key}"><summary>{title}</summary><div><p>{copy}</p>{source(publisher,url)}</div></details>''' for key,title,copy,publisher,url in topics)
     return f'''<section class="shop-section" id="everyday-questions" aria-labelledby="habits-heading">
-      <div class="shop-wrap habits-layout"><div><p class="shop-overline">Everyday questions</p><h2 id="habits-heading">Care for eyes <em>&amp; eyewear.</em></h2>
-      <a class="counter-link" href="index.html#care-counter">Find care supplies <span aria-hidden="true">↗</span></a></div>
+      <div class="shop-wrap habits-layout"><div><h2 id="habits-heading">Your eye care <em>questions.</em></h2>
+      <a class="counter-link" href="#urgent-care">When to get help <span aria-hidden="true">↓</span></a></div>
       <div class="habit-answers">{answers}</div></div></section>
-      <aside class="shop-wrap urgent-wrap" aria-labelledby="urgent-heading"><div class="urgent-care">
+      <aside class="shop-wrap urgent-wrap" id="urgent-care" aria-labelledby="urgent-heading"><div class="urgent-care">
         <h2 id="urgent-heading">When to seek urgent eye care</h2><div>
         <p>Sudden loss of sight, severe eye pain or a dark curtain across your vision needs emergency care now. Go to the nearest hospital emergency department. New flashes of light or a sudden increase in floating spots need an urgent eye assessment the same day.</p>
         {source('NHS on sight loss', VISION_LOSS)} {source('NHS on flashes and floaters', FLASHES)}</div>
@@ -181,10 +229,11 @@ def eye_care_page():
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Studio</a><span aria-hidden="true">/</span><span>Eye care</span></nav>
       <h1>Everyday <em>eye care.</em></h1><p>Small changes for the way you work, read and spend time outdoors. Find a routine that fits your day.</p>
       <div class="care-hero-actions"><a class="shop-button filled" href="#routines">Find my routine <span aria-hidden="true">↓</span></a>
-      <a class="counter-link" href="#everyday-questions">Glasses &amp; contact care <span aria-hidden="true">↓</span></a></div></div>
+      <a class="counter-link" href="#eyewear-care">Eyewear care <span aria-hidden="true">↓</span></a>
+      <a class="counter-link" href="#urgent-care">When to get help <span aria-hidden="true">↓</span></a></div></div>
       <a href="#screen-break" class="care-landscape" aria-label="Go to the screen break timer"><img src="images/studio/lab-lake.webp" width="1300" height="760" fetchpriority="high" alt="A distant alpine ridge and its reflection in a lake">
       <i class="focus-ring" aria-hidden="true"></i><span class="landscape-caption">Take a 20-second break <b aria-hidden="true">↘</b></span></a>
-      </div></div>''' + routines() + break_tool + daily_habits() + '''
+      </div></div>''' + routines() + break_tool + eyewear_guides() + daily_habits() + '''
       <div class="care-foot"><div class="shop-wrap"><p>Need to check your spectacle power?</p><a class="shop-button filled" href="eye-test.html">Plan an eye test <span aria-hidden="true">↗</span></a></div></div>'''
 
 

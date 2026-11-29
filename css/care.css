@@ -93,16 +93,24 @@
   font-size: 14px;
 }
 .care-entry-copy { align-self: center; padding-block: clamp(36px, 5.4vw, 90px); }
-.care-entry-copy h2, .routine-choice h2, .habits-layout h2, .break-copy h2 { font-size: clamp(45px, 5.3vw, 83px); }
+.care-entry-copy h2, .routine-choice h2, .eyewear-heading h2, .habits-layout h2, .break-copy h2 { font-size: clamp(45px, 5.3vw, 83px); }
 .care-entry-copy h2 { margin-bottom: 17px; max-width: 10ch; }
-.routine-layout, .habits-layout, .break-layout, .test-layout {
+.habits-layout, .break-layout, .test-layout {
   display: grid;
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   align-items: start;
   gap: clamp(25px, 6vw, 96px);
 }
-.routine-choice h2, .habits-layout h2 { max-width: 11ch; }
-.routine-links { display: flex; flex-wrap: wrap; gap: 8px; max-width: 365px; margin: 25px 0 12px; }
+.habits-layout h2 { max-width: 11ch; }
+.routine-choice, .eyewear-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: clamp(22px, 2.5vw, 40px);
+}
+.routine-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .routine-links a {
   display: inline-flex;
   align-items: center;
@@ -118,7 +126,14 @@
 .routine-links [aria-selected="true"] { color: var(--paper); background: #283e34; border-color: #283e34; }
 .care-check { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; cursor: pointer; }
 .care-check input { width: 17px; height: 17px; margin: 0; accent-color: #49644d; flex: none; }
-.routine-panel { padding: clamp(20px, 3.5vw, 54px); background: #e9ecde; border-top: 2px solid #6d8264; }
+.routine-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  background: #e9ecde;
+}
+.routine-copy { align-self: center; padding: clamp(22px, 3vw, 48px); }
+.routine-photo { position: relative; min-height: clamp(310px, 31vw, 470px); background: #c3cebf; }
+.routine-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .routine-panel + .routine-panel { margin-top: 14px; }
 .routine-pages:has([role="tabpanel"]) .routine-panel { margin: 0; }
 .routine-audience { color: #435746; font: 600 12px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
@@ -151,6 +166,17 @@
 .break-device .care-check { margin-top: 7px; }
 .timer-hint, .planner-note { font-size: 13px; }
 .timer-hint { color: #d1deca; }
+.eyewear-care { background: #efece3; border-bottom: 1px solid var(--hair); }
+.eyewear-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 72px); }
+.care-guide-photo { background: #dbd9d1; aspect-ratio: 1.7; }
+.care-guide-photo img { width: 100%; height: 100%; object-fit: cover; }
+#clean-lens-case img { object-position: center 65%; }
+.eyewear-guides h3 { margin: 22px 0 12px; font-size: clamp(27px, 2.6vw, 40px); line-height: 1.07; }
+.eyewear-guides article > p { color: #4c5149; max-width: 62ch; }
+.eyewear-guides ol { padding-left: 1.65rem; margin: 14px 0 4px; }
+.eyewear-guides li { padding: 10px 0 10px 5px; border-top: 1px solid var(--hair); }
+.eyewear-guides li::marker { font: 600 .9em var(--mono); color: #435746; }
+.eyewear-guides .care-source:hover, .habit-answers .care-source:hover, .routine-copy .care-source:hover { color: #1d3627; text-decoration-thickness: 2px; }
 .habits-layout .counter-link { margin-top: 13px; }
 .habit-answers { border-top: 1px solid var(--hair); }
 .habit-answers details { border-bottom: 1px solid var(--hair); }
@@ -218,16 +244,22 @@
     .counter-link:hover span, .hero-test:hover span { transform: translate(2px, -2px); }
   }
 }
+@media (max-width: 900px) {
+  .routine-panel { grid-template-columns: minmax(0, 1fr); }
+  .routine-photo { min-height: 0; aspect-ratio: 1.8; }
+}
 @media (max-width: 760px) {
-  .care-spread, .counter-grid, .routine-layout, .break-layout, .habits-layout, .test-layout, .urgent-care { grid-template-columns: minmax(0, 1fr); }
+  .care-spread, .counter-grid, .eyewear-guides, .break-layout, .habits-layout, .test-layout, .urgent-care { grid-template-columns: minmax(0, 1fr); }
   .care-hero .care-spread { gap: 12px; padding-top: 5px; }
   .care-hero .care-landscape { min-height: 0; aspect-ratio: 1.85; }
   .care-entry .care-spread { gap: 0; padding-bottom: var(--gutter); }
   .care-entry-copy { padding-bottom: 22px; }
   .care-entry-copy h2 { max-width: none; }
   .care-entry .care-landscape { aspect-ratio: 2.6; }
-  .routine-links { margin: 18px 0 3px; }
-  .routine-choice h2, .habits-layout h2 { max-width: 15ch; }
+  .routine-choice, .eyewear-heading { flex-direction: column; align-items: start; gap: 12px; }
+  .routine-choice > div { width: 100%; }
+  .eyewear-guides { gap: 36px; }
+  .habits-layout h2 { max-width: 15ch; }
   .test-location { align-items: start; flex-direction: column; gap: 3px; }
   .test-intro > p:not(.shop-overline) { margin-bottom: 0; }
   .contact-feature { grid-template-columns: minmax(0, 1.6fr) minmax(75px, .75fr); }
