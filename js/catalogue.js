@@ -33,6 +33,7 @@
       button.setAttribute('aria-pressed',String(active));
       button.title = (active ? 'Remove ' : 'Save ') + button.dataset.title +
         (active ? ' from shortlist' : ' to shortlist');
+      button.setAttribute('aria-label', button.title);
       const caption = button.querySelector('span');
       if (caption) caption.textContent = active ? 'Saved' : 'Save frame';
     }
@@ -81,6 +82,20 @@
   const viewer = document.querySelector('.model-viewer');
   if (!viewer) return;
   const figure = viewer.querySelector('.model-visual');
+  const from = new URLSearchParams(location.hash.slice(1)).get('browse');
+  if (from) {
+    const filters = new URLSearchParams(from);
+    const back = document.querySelector('[data-back-results]');
+    const url = new URL(back.href);
+    // The base always comes from the catalogue link, even for a shared frame URL.
+    filters.set('frame', document.querySelector('[data-save]').dataset.save);
+    url.hash = filters.toString();
+    back.href = url.href;
+    back.textContent = '← Back to results';
+    const crumb = document.querySelector('.model-page .crumbs a:last-of-type');
+    crumb.href = url.href;
+    crumb.textContent = 'Your results';
+  }
   const photo = figure.querySelector('img');
   const front = {url:photo.src,alt:photo.alt,
     width:Number(photo.getAttribute('width')),height:Number(photo.getAttribute('height'))};
@@ -172,13 +187,26 @@
     if (image.complete && image.naturalWidth) ready();
     else image.addEventListener('load',ready,{once:true});
   }
-  const cards = [...grid.children].map(el=>({
-    el, size:el.dataset.size ? el.dataset.size.split(',').map(Number) : null
-  }));
+  const normalise = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const cards = [...grid.children].map(el => {
+    const link = el.querySelector('a');
+    const name = normalise(el.querySelector('h3').textContent);
+    const shape = normalise(el.dataset.shape);
+    const category = el.dataset.kind === 'Sun' ? 'sun sunglasses' : 'optical prescription power specs eyeglasses spectacles';
+    const colour = normalise(el.querySelector('.frame-meta').textContent);
+    return {
+      el, link, key:el.querySelector('[data-save]').dataset.save,
+      size:el.dataset.size ? el.dataset.size.split(',').map(Number) : null,
+      searchable:[name, name.replaceAll(' ', ''), shape, shape.replaceAll(' ', ''), colour, category].join(' ')
+    };
+  });
   const categories = [...document.querySelectorAll('[data-filter-kind]')];
   const shape = document.getElementById('frame-shape');
   const count = document.getElementById('frame-count');
   const empty = document.getElementById('empty-models');
+  const query = document.getElementById('frame-query');
+  const reset = document.querySelector('.reset-filters');
+  const missing = document.getElementById('missing-frame');
   const toolButtons = [...document.querySelectorAll('.tool-toggle')];
   const sizeResult = document.getElementById('size-result');
   const form = document.querySelector('.size-form');
@@ -207,9 +235,13 @@
     const ranked = cards.map(card=>({...card,distance:score(card.size)}));
     if (size) ranked.sort((a,b)=>a.distance-b.distance);
     let total = 0;
-    for (const {el,size:measured,distance} of ranked) {
+    const words = normalise(query.value).split(' ').filter(Boolean);
+    const filters = filterParams();
+    const modelHash = filters.size ? new URLSearchParams({browse:filters.toString()}).toString() : '';
+    for (const {el,link,searchable,size:measured,distance} of ranked) {
       el.hidden = !Number.isFinite(distance) || (kind!=='All' && el.dataset.kind!==kind) ||
-        (shape.value && el.dataset.shape!==shape.value);
+        (shape.value && el.dataset.shape!==shape.value) || !words.every(word=>searchable.includes(word));
+      link.hash = modelHash;
       if (!el.hidden) total++;
       let label = el.querySelector('.size-match');
       if (size && Number.isFinite(distance)) {
@@ -226,9 +258,19 @@
     categories.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filterKind===kind)));
     sizeResult.hidden = !size;
     if (size) sizeResult.querySelector('span').textContent = 'Matching ' + size.join(' / ') + ' mm';
-    count.textContent = total + (total===1 ? ' model' : ' models');
+    const result = filters.size ? total + ' of ' + cards.length + ' frames' : cards.length + ' frames';
+    if (count.textContent !== result) count.textContent = result;
+    reset.hidden = !filters.size;
     empty.hidden = total>0;
-    empty.querySelector('p').textContent = size ? 'No measured frames match this size and your current filters.' : 'No frames match this combination.';
+    if (!total) {
+      const term = query.value.trim();
+      empty.querySelector('p').textContent = term ? 'No frames match “' + term + '” with these filters.' :
+        size ? 'No measured frames match this size and your current filters.' : 'No frames match this combination.';
+      const url = new URL(missing.href);
+      url.searchParams.set('text', term ? 'Hello Optical Planet, I’m looking for “' + term + '”. Could you help me find a frame?' :
+        'Hello Optical Planet, could you help me find a frame in your Basni shop?');
+      missing.href = url.href;
+    }
   }
 
   function stopGridMotion() {
@@ -236,6 +278,14 @@
     gridAnimations.clear();
   }
   motion.addEventListener('change',stopGridMotion);
+  function filterParams() {
+    const params = new URLSearchParams();
+    if (kind!=='All') params.set('type',kind);
+    if (shape.value) params.set('shape',shape.value);
+    if (size) params.set('size',size.join('-'));
+    if (query.value.trim()) params.set('q',query.value.trim());
+    return params;
+  }
   function apply(animateGrid=false) {
     stopGridMotion();
     const before = new Map();
@@ -243,10 +293,7 @@
     if (animate) {
       for (const {el} of cards) if (!el.hidden) before.set(el,el.getBoundingClientRect());
     }
-    const params = new URLSearchParams();
-    if (kind!=='All') params.set('type',kind);
-    if (shape.value) params.set('shape',shape.value);
-    if (size) params.set('size',size.join('-'));
+    const params = filterParams();
     if (tool) {
       if (params.size) params.set('tool',tool);
       else params.set(tool,'');
@@ -276,6 +323,7 @@
   }
   function readLocation() {
     const params = new URLSearchParams(location.hash.slice(1));
+    query.value = (params.get('q') || '').slice(0,query.maxLength);
     kind = categories.some(b=>b.dataset.filterKind===params.get('type')) ? params.get('type') : 'All';
     shape.value = params.get('shape') || '';
     if (shape.selectedIndex<0) shape.value='';
@@ -323,6 +371,7 @@
   });
   categories.forEach(button=>button.addEventListener('click',()=>{kind=button.dataset.filterKind;apply(true);}));
   shape.addEventListener('change',()=>apply(true));
+  query.addEventListener('input',()=>apply());
   function clearSize() {
     size=null;
     form.reset();
@@ -330,10 +379,22 @@
   sizeResult.querySelector('button').addEventListener('click',()=>{
     clearSize();apply(true);toolButtons[0].focus();
   });
-  empty.querySelector('button').addEventListener('click',()=>{
-    kind='All';shape.value='';clearSize();apply(true);categories[0].focus();
-  });
-  window.addEventListener('hashchange',readLocation);
-  window.addEventListener('pageshow',readLocation);
-  readLocation();
+  function resetFilters() {
+    kind='All';shape.value='';query.value='';clearSize();apply(true);query.focus();
+  }
+  empty.querySelector('button').addEventListener('click',resetFilters);
+  reset.addEventListener('click',resetFilters);
+  function restoreResults() {
+    readLocation();
+    const key = new URLSearchParams(location.hash.slice(1)).get('frame');
+    const card = key && cards.find(item=>item.key===key && !item.el.hidden);
+    if (card) {
+      card.link.focus({preventScroll:true});
+      card.link.scrollIntoView({block:'center',behavior:'instant'});
+    }
+  }
+  document.querySelector('.catalogue-filters').hidden = false;
+  window.addEventListener('hashchange',restoreResults);
+  window.addEventListener('pageshow',event=>{ if (event.persisted) readLocation(); });
+  restoreResults();
 })();

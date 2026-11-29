@@ -1,4 +1,5 @@
 from html import escape
+from datetime import time
 from urllib.parse import quote
 
 
@@ -8,6 +9,28 @@ def whatsapp(message):
 
 def shop_link(label, message):
     return f'<a class="counter-link" href="{whatsapp(message)}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>'
+
+
+def store_panel(business, directions):
+    address = business['address']
+    hours = business['openingHoursSpecification']
+    start, end = hours['opens'], hours['closes']
+    def clock_label(value):
+        return time.fromisoformat(value).strftime('%I:%M %p').lstrip('0').replace(':00', '').lower()
+    return f'''<template id="visit-template"><dialog class="visit-panel" aria-labelledby="quick-visit-heading">
+      <header class="visit-panel-head"><div><p class="shop-overline">Basni, Jodhpur</p>
+      <h2 id="quick-visit-heading">Visit <em>Optical Planet.</em></h2></div>
+      <button type="button" class="visit-close" aria-label="Close store details" autofocus>×</button></header>
+      <div class="visit-panel-body">
+        <p class="shop-clock" data-opens="{start}" data-closes="{end}" hidden></p>
+        <p class="panel-hours">Daily, <time datetime="{start}">{clock_label(start)}</time>–<time datetime="{end}">{clock_label(end)}</time> · Jodhpur time</p>
+        <address>{escape(address['streetAddress'])}, {escape(address['addressLocality'])}, {escape(address['addressRegion'])} {escape(address['postalCode'])}</address>
+        <div class="visit-panel-actions"><a class="shop-button filled" href="{directions}" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+        <a class="shop-button" href="tel:{escape(business['telephone'])}">Call the shop</a></div>
+        <div class="visit-panel-links"><a href="https://wa.me/919784329999" target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="eye-test.html">Plan an eye test <span aria-hidden="true">→</span></a>
+        <a href="index.html#store-map">See the shop on the map <span aria-hidden="true">→</span></a></div>
+      </div></dialog></template>'''
 
 
 supplies = f'''

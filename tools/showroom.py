@@ -2,11 +2,11 @@ from html import escape
 import re
 from frames import by_key, card, display_order, enquiry, make_photos, model_url, models, photo, save_button
 from catalogue_tools import catalogue_tools
-from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test_page, supplies
+from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test_page, store_panel, supplies
 from seo import page_head
 from vision import power_preview, with_power_preview
 
-def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, end, dimensions, business):
+def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, end, dimensions, business, directions):
     make_photos(original,stage)
     model_folder = stage/'frames'
     model_folder.mkdir(exist_ok=True)
@@ -16,6 +16,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     header = re.sub(r'(<nav class="masthead__nav"[^>]*>).*?(?=<div class="social-links)',lambda m:m[1]+'\n    '+primary_nav+'\n    ',header,flags=re.S)
     footer = end[end.index('<footer>'):end.index('</footer>')+9]
     dialog = end[end.index('<dialog'):end.index('</dialog>')+9]
+    quick_visit = store_panel(business, directions)
     pages = []
     def page(path,title,description,body,active=None,script=None,extra='',model=None):
         head = header.replace('<!-- page metadata -->', page_head(stage,path,title,description,business,model))
@@ -32,7 +33,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             scripts += '<script src="js/'+script+'" defer></script>'
         if path=='index.html':
             scripts += '<script src="js/shop.js" defer></script>'
-        output = head+'<main id="main">'+body+'</main>'+foot+extra+scripts+'</body></html>'
+        output = head+'<main id="main">'+body+'</main>'+foot+extra+quick_visit+scripts+'</body></html>'
         if path.startswith('frames/'):
             output = re.sub(r'(href|src)="(?!#|https?:|mailto:|tel:)([^"]+)"',r'\1="../\2"',output)
         output = re.sub(r'href="(\.\./)?index\.html(?=["#])', lambda m: 'href="' + (m[1] or './'), output)
@@ -74,14 +75,17 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     def page_intro(name,title,description):
         return '<div class="page-intro"><div class="shop-wrap">'+crumbs+'<span>'+name+'</span></nav><h1>'+title+'</h1><p>'+description+'</p></div></div>'
     options = ''.join('<option>'+escape(shape)+'</option>' for shape in sorted({m['shape'] for m in models}))
-    filters = '''<div class="catalogue-filters"><div class="kind-tabs" role="group" aria-label="Frame category">'''+''.join(
+    filters = '''<div class="catalogue-filters" hidden><label class="frame-search"><i aria-hidden="true"></i>
+        <input id="frame-query" type="search" aria-label="Search frames by model, colour or shape" placeholder="Search model, colour or shape" maxlength="100" autocomplete="off" enterkeyhint="search"></label>
+        <div class="kind-tabs" role="group" aria-label="Frame category">'''+''.join(
         f'<button type="button" data-filter-kind="{kind}" aria-pressed="{"true" if kind=="All" else "false"}">{label}</button>'
         for kind,label in [('All','All frames'),('Optical','Optical'),('Sun','Sunglasses')])+'''</div>
         <label class="shape-filter">Shape <select id="frame-shape"><option value="">All shapes</option>'''+options+'''</select></label>
-        <p id="frame-count" role="status">12 models</p></div>'''
-    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare frame sizes, colours and shapes before trying on prescription glasses or sunglasses in Basni, Jodhpur. <span class="catalogue-departments"><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>')
+        <div class="filter-summary"><p id="frame-count" role="status">12 models</p>
+        <button type="button" class="reset-filters" hidden>Clear filters</button></div></div>'''
+    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare sizes and save frames to try in Basni, Jodhpur. <span class="catalogue-departments"><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>')
     active_size = '<div id="size-result" tabindex="-1" hidden><span></span><button type="button">Clear size</button></div>'
-    catalogue += '<section class="shop-wrap catalogue-body" aria-label="Frame models">'+catalogue_tools()+active_size+filters+'<div class="catalogue-grid">'+''.join(card(by_key[k]) for k in display_order)+'</div><div id="empty-models" hidden><p>No frames match this combination.</p><button type="button" class="shop-button">Show all frames</button></div></section>'
+    catalogue += '<section class="shop-wrap catalogue-body" aria-label="Frame models">'+catalogue_tools()+active_size+filters+'<div class="catalogue-grid">'+''.join(card(by_key[k]) for k in display_order)+'</div><div id="empty-models" hidden><p>No frames match this combination.</p><button type="button" class="shop-button">Show all frames</button> <a class="text-link" id="missing-frame" href="https://wa.me/919784329999" target="_blank" rel="noopener">Ask the shop about a frame ↗</a></div></section>'
     page('catalogue.html','Spectacle Frames & Sunglasses in Jodhpur | Optical Planet','Browse TR90 spectacle frames and sunglasses, compare frame measurements and save a shortlist. Ask Optical Planet in Basni, Jodhpur which pairs you can try on.',catalogue,'catalogue.html','catalogue.js')
     for m in models:
         optical = m['kind']=='Optical'
@@ -114,7 +118,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <div class="model-shortlist" data-model-keys="{' '.join(display_order)}" hidden>{save_button(m)}<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
         <p class="model-note">Ask the Basni, Jodhpur shop about colours, availability and fitting. {related}</p>
         {sources}</section></div>
-        <div class="model-bottom"><a class="text-link" href="catalogue.html">← Back to catalogue</a><a class="text-link" href="index.html#where-to-find-us">Visit the store ↗</a></div></div>'''
+        <div class="model-bottom"><a class="text-link" data-back-results href="catalogue.html">← Back to catalogue</a><a class="text-link" href="index.html#where-to-find-us">Visit the store ↗</a></div></div>'''
         kind = 'Spectacle Frame' if optical else 'Sunglasses'
         title = f"{m['title']} {m['shape']} {kind} | Optical Planet"
         if optical:

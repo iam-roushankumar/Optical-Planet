@@ -57,25 +57,89 @@
     var nav = $('#nav');
     if (!bar || !toggle || !nav) return;
 
-    toggle.addEventListener('click', function () {
-      var open = bar.classList.toggle('is-open');
+    function setMenu(open) {
+      bar.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', function () {
+      setMenu(!bar.classList.contains('is-open'));
     });
 
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) {
-        bar.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+        setMenu(false);
       }
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && bar.classList.contains('is-open')) {
-        bar.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+        setMenu(false);
         toggle.focus();
       }
     });
+    document.addEventListener('pointerdown', function (event) {
+      if (bar.classList.contains('is-open') && !bar.contains(event.target)) setMenu(false);
+    });
+    bar.addEventListener('focusout', function (event) {
+      if (bar.classList.contains('is-open') && event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false);
+    });
+    window.matchMedia('(min-width:1041px)').addEventListener('change', function (event) {
+      if (event.matches) setMenu(false);
+    });
+
+    var visit = $('.store-link', bar);
+    var template = $('#visit-template');
+    if (visit && template && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+      visit.setAttribute('aria-haspopup', 'dialog');
+      visit.setAttribute('role', 'button');
+      visit.addEventListener('keydown', function (event) {
+        if (event.key === ' ') {
+          event.preventDefault();
+          visit.click();
+        }
+      });
+      visit.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        setMenu(false);
+        var dialog = template.content.firstElementChild.cloneNode(true);
+        var clock = $('.shop-clock', dialog);
+        var times = $$('.panel-hours time', dialog);
+        function updateHours() {
+          var now = new Intl.DateTimeFormat('en-GB', {
+            timeZone:'Asia/Kolkata', hourCycle:'h23', hour:'2-digit', minute:'2-digit'
+          }).format(new Date());
+          var open = now >= clock.dataset.opens && now < clock.dataset.closes;
+          clock.dataset.open = String(open);
+          clock.textContent = open ? 'Open until ' + times[1].textContent :
+            'Opens ' + (now < clock.dataset.opens ? 'today' : 'tomorrow') + ' at ' + times[0].textContent;
+          clock.hidden = false;
+        }
+        document.body.append(dialog);
+        dialog.showModal();
+        updateHours();
+        var timer = setInterval(updateHours, 30000);
+        document.addEventListener('visibilitychange', updateHours);
+        function closeOnLeave() { if (dialog.open) dialog.close(); }
+        window.addEventListener('pagehide', closeOnLeave);
+        $('.visit-close', dialog).addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) {
+            var rect = dialog.getBoundingClientRect();
+            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+          } else if (e.target.closest('a:not([target])')) {
+            dialog.close();
+          }
+        });
+        dialog.addEventListener('close', function () {
+          clearInterval(timer);
+          document.removeEventListener('visibilitychange', updateHours);
+          window.removeEventListener('pagehide', closeOnLeave);
+          dialog.remove();
+        }, {once:true});
+      });
+    }
 
     /* Mark the section currently being read. Nav order is not document order,
        so sort by document position before picking the topmost visible one. */

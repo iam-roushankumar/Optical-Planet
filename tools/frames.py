@@ -89,4 +89,4 @@ def card(m, shelf=False):
     return f'''<article class="{classes}" data-kind="{m['kind']}" data-shape="{shape}" data-size="{size}">
 <a href="{model_url(m)}"><div class="frame-image {'optical-image' if m['kind']=='Optical' else 'sun-image'}">{photo(m)}{angle}</div>
 <div class="frame-caption"><p>{m['kind']} <span> / </span> {shape}</p><h3>{escape(m['title'])}</h3>
-<span class="frame-meta">{escape(m['colour'])}</span></div><span class="frame-arrow" aria-hidden="true">↗</span></a>{'' if shelf else save_button(m,True)}</article>'''
+<span class="frame-meta">{escape('Blue / amber and black' if m['key']=='montblanc-0254' else m['colour'])}</span></div><span class="frame-arrow" aria-hidden="true">↗</span></a>{'' if shelf else save_button(m,True)}</article>'''

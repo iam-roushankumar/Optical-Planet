@@ -142,7 +142,7 @@ listing.pop('@context', None)
 profiles = [link.get('href') for link in html.fragments_fromstring(socials)
             if link.get('title') in ('Instagram', 'YouTube')]
 business = shop_entity(listing, doc.xpath('//*[@class="visit__map"]/figcaption/a')[0].get('href'), profiles)
-pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,end,image_dimensions,business)
+pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,end,image_dimensions,business,directions)
 
 credits = html.fromstring((content/'credits.html').read_text(encoding='utf-8'))
 lists = [html.tostring(x,encoding='unicode') for x in credits.xpath('//main//ul')]
