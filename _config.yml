@@ -1,0 +1,4 @@
+# Only publish the rendered shop. The build templates also contain HTML.
+exclude:
+  - tools/
+  - README.md

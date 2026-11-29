@@ -5,6 +5,7 @@ from lxml import html
 from PIL import Image
 from showroom import render_shop
 from shapes import shape_guide
+from seo import page_head, shop_entity, write_sitemap
 
 here = Path(__file__).resolve().parent
 site = here.parent
@@ -37,17 +38,15 @@ for label, file, alt in [
         looks.append(dict(name=label,src=src,alt=alt,width=image.width,height=image.height))
 first_look = '<img id="cover-product" src="{src}" alt="{alt}" width="{width}" height="{height}" fetchpriority="high" draggable="false">'.format(**looks[0])
 intro = '''<!doctype html>
-<html lang="en" class="no-js">
+<html lang="en-IN" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <title>Optical Planet — Eyewear &amp; Eye Care in Jodhpur</title>
-  <meta name="description" content="Explore eyeglasses, sunglasses and prescription lenses at Optical Planet. Visit our eyewear studio in Basni, Jodhpur for eye testing and frame fittings.">
+  <!-- page metadata -->
   <link rel="stylesheet" href="css/studio.css">
   <link rel="icon" href="images/studio/orbit.png" type="image/png">
   <script>document.documentElement.className='js';</script>
-  SCHEMA
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,9 +63,9 @@ intro = '''<!doctype html>
 <section class="cover" id="cover" aria-labelledby="cover-title" data-look="0">
  <div class="cover__inside">
   <div class="cover__copy">
-    <p class="kicker"><i class="target-mark" aria-hidden="true"></i> Eyewear studio <span>/</span> Jodhpur, India</p>
+    <p class="kicker"><i class="target-mark" aria-hidden="true"></i> Optical shop <span>/</span> Basni, Jodhpur</p>
     <h1 id="cover-title"><span>Frame</span> <em>of mind.</em></h1>
-    <p class="cover__intro">Eyeglasses, sun frames and a fitting that feels like you. Find your pair in Jodhpur.</p>
+    <p class="cover__intro">Try on prescription glasses and sunglasses, or visit our Basni shop for a spectacle power check.</p>
     <a class="cover__cta" href="#catalogue">Explore eyewear <span aria-hidden="true">↘</span></a>
   </div>
   <div class="display-case" role="group" aria-label="Featured frame viewer">
@@ -84,7 +83,7 @@ intro = '''<!doctype html>
  </div>
  <script type="application/json" id="featured-frames">FEATURED-FRAMES</script>
 </section>
-'''.replace('SCHEMA',element('//script[@type="application/ld+json"]')).replace('BRAND',brand).replace('FIRST-LOOK-IMAGE',first_look).replace('FIRST-LOOK-NAME',looks[0]['name']).replace('FEATURED-FRAMES',json.dumps(looks))
+'''.replace('BRAND',brand).replace('FIRST-LOOK-IMAGE',first_look).replace('FIRST-LOOK-NAME',looks[0]['name']).replace('FEATURED-FRAMES',json.dumps(looks))
 
 finder = shape_guide()
 
@@ -125,7 +124,7 @@ visit = '''<section class="section visit" id="where-to-find-us" aria-labelledby=
  <div class="visit-info"><div><h3>Find us</h3><address>4-gh-1 Madhuban Main Road, Shri Vifur Kripa,<br>1st Khari Ki Dhani, Sector C, Basni 1st Phase,<br>Jodhpur, Rajasthan 342005</address></div><div><h3>Opening hours</h3><p>Every day, 10:00 am – 9:00 pm</p></div><div><h3>Get in touch</h3><a href="https://wa.me/919784329999">+91 97843 29999 ↗</a><a href="mailto:opticalplanet9999@gmail.com">opticalplanet9999@gmail.com ↗</a><nav class="social-links" aria-label="Social media and contact">SOCIALS</nav></div></div>
  <details class="store-map"><summary>View location map</summary>MAP</details>
  </div></section>'''.replace('WHATSAPP',whatsapp).replace('DIRECTIONS',directions).replace('MAP',element('//*[@class="visit__map"]/iframe')).replace('SOCIALS',socials)
-end = '''</main><footer><div class="footer-inner"><a class="footer-logo" href="#top" aria-label="Optical Planet home">BRAND</a><p>© <span id="year">2026</span> Optical Planet</p><a href="credits.html">Photo credits</a><a href="#top">Back to top ↑</a></div></footer>
+end = '''</main><footer><div class="footer-inner"><a class="footer-logo" href="#top" aria-label="Optical Planet home">BRAND</a><p>© <span id="year">2026</span> Optical Planet</p><a href="credits.html">Photo credits</a><a href="sitemap.xml">Sitemap</a><a href="#top">Back to top ↑</a></div></footer>
 DIALOG
 <script src="js/modern-app.js" defer></script><script src="js/studio.js" defer></script>
 </body></html>'''.replace('BRAND',brand).replace('DIALOG',element('//dialog'))
@@ -138,11 +137,18 @@ def image_dimensions(match):
             tag = re.sub(r'height="\d+"',f'height="{img.height}"',tag)
     return tag
 
-render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,end,image_dimensions)
+listing = json.loads(doc.xpath('string(//script[@type="application/ld+json"])'))
+listing.pop('@context', None)
+profiles = [link.get('href') for link in html.fragments_fromstring(socials)
+            if link.get('title') in ('Instagram', 'YouTube')]
+business = shop_entity(listing, doc.xpath('//*[@class="visit-contact-actions"]/a')[0].get('href'), profiles)
+pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,end,image_dimensions,business)
 
 credits = html.fromstring((content/'credits.html').read_text(encoding='utf-8'))
 lists = [html.tostring(x,encoding='unicode') for x in credits.xpath('//main//ul')]
-credit_head = intro[:intro.index('<header')].replace('Optical Planet — Eyewear &amp; Eye Care in Jodhpur','Photography credits — Optical Planet')
+credit_head = intro[:intro.index('<header')].replace('<!-- page metadata -->', page_head(
+    site, 'credits.html', 'Eyewear Photography Credits | Optical Planet',
+    'Find the photographers, original images and licences for the frame carousel, fitting guide and editorial photography at Optical Planet.', business))
 lead = '<header class="masthead"><div class="masthead__inner"><a class="masthead__wordmark" href="index.html">'+brand+'</a><a class="text-link" href="index.html">Return to the studio ↗</a></div></header>'
 editorial = [
  ('Fitnoz Eyewear','Rose square sunglasses','https://www.pexels.com/photo/40474278/'),
@@ -163,4 +169,5 @@ credit_body += '''<h2>Featured sunglasses</h2><p>The carousel photographs have b
 <li>Round sunglasses by Archifashiondesign. <a href="https://www.pexels.com/photo/10220086/">Pexels photograph</a></li>
 <li>Frames by Fitnoz Eyewear on Pexels. <a href="https://www.pexels.com/photo/40474262/">Rectangular</a> · <a href="https://www.pexels.com/photo/40474285/">Square</a> · <a href="https://www.pexels.com/photo/40474275/">Cat-eye</a></li></ul>'''
 credit_body += '<h2>Editorial photography</h2><ul>'+''.join('<li>'+title+' · '+author+' · <a href="'+url+'">Pexels</a></li>' for author,title,url in editorial)+'</ul><h2>Lens lab photography</h2><ul>'+''.join('<li>'+title+' · <a href="https://images.unsplash.com/photo-'+photo+'">Original image</a> · <a href="https://unsplash.com/license">Unsplash licence</a></li>' for title,photo in lab_sources)+'</ul><p><a class="text-link" href="index.html">Back to Optical Planet ↗</a></p></div></main></body></html>'
-(site/'credits.html').write_text(credit_head+lead+credit_body,encoding='utf-8')
+(site/'credits.html').write_text((credit_head+lead+credit_body).replace('href="index.html"', 'href="./"'),encoding='utf-8')
+write_sitemap(site, [*pages, 'credits.html'])

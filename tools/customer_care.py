@@ -16,7 +16,7 @@ supplies = f'''
     <div class="shop-heading"><div><p class="shop-overline">In the shop</p><h2 id="counter-heading">Contacts &amp; <em>care supplies.</em></h2></div></div>
     <div class="counter-grid">
       <article class="contact-feature">
-        <div><h3>Contact lenses</h3><p>Trying contacts for the first time or replacing a box? Ask about fitting and which lenses the shop carries.</p>
+        <div><h3><a href="contact-lenses.html">Contact lenses</a></h3><p>Trying contacts for the first time or replacing a box? <a class="contact-inline" href="contact-lenses.html">Plan your contact lens visit.</a></p>
         {shop_link('Ask about contacts', 'I’m interested in contact lenses. Could you tell me about fitting and the options you carry?')}
         <a class="product-care-tip" href="eye-care.html#contact-care">Contact lens care guide</a></div>
         <img src="images/frames/contact-lens-case.webp" width="571" height="551" loading="lazy" alt="Pink contact lens case with left and right lids">
@@ -53,6 +53,24 @@ SPECS = 'https://www.zeiss.com/vision-care/en/eye-health-and-care/health-prevent
 EXERCISES = 'https://aapos.org/browse/glossary/entry?GlossaryKey=3f124f4e-dd18-4562-9db0-62b41097e02b'
 FLASHES = 'https://www.nhs.uk/symptoms/floaters-and-flashes-in-the-eyes/'
 VISION_LOSS = 'https://www.nhs.uk/conditions/vision-loss/'
+
+
+def contact_lens_page():
+    first = shop_link('Ask about a first fitting', 'I’m new to contact lenses. Could you tell me how to arrange a fitting and what to bring?')
+    refill = shop_link('Check a replacement box', 'I already wear contact lenses. Could you confirm whether you carry my prescribed lenses, the pack size and the price?')
+    return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Studio</a><span aria-hidden="true">/</span><span>Contact lenses</span></nav>
+      <div class="test-layout"><div class="test-intro"><p class="shop-overline">Basni, Jodhpur</p>
+        <h1>Contact <em>lenses.</em></h1><p>Getting your first pair or down to your last box? Ask Optical Planet about fitting or check a specific lens before you visit Madhuban Main Road.</p></div>
+      <section class="visit-planner contact-options" aria-labelledby="contact-options-title">
+        <img src="images/frames/contact-lens-case.webp" width="571" height="551" alt="Pink contact lens case with left and right lids">
+        <h2 id="contact-options-title">First pair or refill?</h2>
+        <h3>Trying contacts</h3><p>Contact lenses sit directly on the eye. Bring your glasses and ask how to get a contact lens prescription and fitting. Your spectacle power alone doesn’t tell you which lens fits.</p>{first}
+        <h3>Replacing a box</h3><p>Bring your current contact lens prescription and the box. The label identifies the lens name, power, base curve and diameter. Ask the shop to confirm the exact lens and price.</p>{refill}
+      </section><div class="test-bring"><h2>Daily or reusable lenses?</h2>
+        <p>Daily disposables are worn once. Reusable lenses need cleaning, disinfection and replacement on the schedule set for that lens. Discuss which routine fits your day with your eye care professional.</p>
+        <a class="care-source" href="https://www.cdc.gov/contact-lenses/about/about-contact-lens-types.html">CDC guide to contact lens types ↗</a><br>
+        <a class="counter-link" href="eye-care.html#contact-care">How to care for contact lenses <span aria-hidden="true">↗</span></a></div></div>
+      <div class="test-location"><strong>Visit Optical Planet</strong><p>Basni 1st Phase, Jodhpur · Daily, 10 am–9 pm</p><a class="counter-link" href="./#where-to-find-us">Map &amp; directions <span aria-hidden="true">↗</span></a></div></div>'''
 
 ROUTINES = [
     ('screen-work', 'Screen work', 'For developers & desk workers', 'Set up your screen.', [
