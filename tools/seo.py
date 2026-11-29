@@ -59,6 +59,7 @@ def shop_entity(listing, map_url, profiles):
         **listing, '@id': SHOP_ID, 'url': SITE, 'telephone': '+919784329999',
         'image': SITE + SHOP_PHOTO[0], 'logo': SITE + 'images/optimised/photo-1.webp',
         'hasMap': map_url, 'sameAs': profiles,
+        'geo': {'@type': 'GeoCoordinates', 'latitude': 26.225235, 'longitude': 73.0205278},
         'openingHoursSpecification': {
             '@type': 'OpeningHoursSpecification', 'opens': '10:00', 'closes': '21:00',
             'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
