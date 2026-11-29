@@ -13,6 +13,7 @@ SHOP_ID = SITE + '#shop'
 SITE_ID = SITE + '#website'
 
 PAGE_NAMES = {
+    'try-on.html': 'Virtual try-on',
     'catalogue.html': 'Frame catalogue',
     'eye-test.html': 'Eye tests',
     'eye-care.html': 'Eye care',
@@ -24,6 +25,7 @@ PAGE_NAMES = {
 # Photographs already shown on the corresponding shop or guide pages.
 SHOP_PHOTO = ('images/optimised/photo-7.webp', 'Spectacles, a cleaning cloth and an Optical Planet case')
 PREVIEWS = {
+    'try-on.html': ('images/catalogue/tr90-9519.webp', 'Front view of the TR90 9519 optical frame'),
     'index.html': SHOP_PHOTO,
     'eye-test.html': SHOP_PHOTO,
     'eye-care.html': ('images/studio/lab-lake.webp', 'Mountain peaks reflected in a lake'),

@@ -16,3 +16,5 @@ python tools/compose.py
 ```
 
 Photography sources and licences are listed in [Photo credits](credits.html).
+
+The virtual fitting room processes camera frames and photos in the visitor's browser. The bundled detector and tiny eye-landmark model come from [face-api.js 0.22.2](https://github.com/justadudewhohacks/face-api.js/tree/8609b25a15f417398a4d2b95dc91985cd1e0c0c3) and load when a visitor starts a preview. The distribution includes its [MIT licence](vendor/face-api/LICENSE). Frame overlays are generated from the catalogue photography by `tools/try_on.py`.

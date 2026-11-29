@@ -1,0 +1,37 @@
+<section class="shop-wrap fitting-room" aria-labelledby="try-title">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="catalogue.html">Catalogue</a><span aria-hidden="true">/</span><span>Virtual try-on</span></nav>
+  <div class="try-layout">
+    <header class="try-intro">
+      <h1 id="try-title">Virtual <em>try-on.</em></h1>
+      <p>Look straight ahead or choose a front-facing photo. The fitting room lines up the frame with your eyes.</p>
+      <div class="try-actions" hidden>
+        <button type="button" id="use-camera" class="shop-button filled">Use camera</button>
+        <button type="button" id="use-photo" class="shop-button">Choose photo</button>
+        <input type="file" id="face-photo" accept="image/*" hidden>
+      </div>
+      <p class="try-privacy">Your camera and photos stay on this device.</p>
+      <noscript><p>Enable JavaScript to use the fitting room, or <a href="catalogue.html">browse the frames</a>.</p></noscript>
+    </header>
+    <div class="try-preview">
+      <div class="try-stage">
+        <img id="sample-frame" src="images/try-on/tr90-9519.webp" alt="TR90 9519 front view">
+        <canvas id="try-canvas" hidden aria-label="Your virtual frame preview"></canvas>
+      </div>
+      <p id="try-status" role="status">Choose a camera or photo to start your preview.</p>
+    </div>
+    <div class="try-controls" hidden>
+      <label for="try-frame">Choose a frame</label><select id="try-frame">FRAME_OPTIONS</select>
+      <div class="try-model-info"><span id="try-colour"></span><a id="try-model-link" href="frames/tr90-9519.html">Frame details ↗</a></div>
+      <p id="sun-front-note" hidden>Approximate front view reconstructed from the angled catalogue photo.</p>
+      <div id="adjust-fit" hidden>
+        <label for="try-size">Frame scale <output for="try-size" id="try-scale">100%</output></label>
+        <input type="range" id="try-size" min="75" max="130" value="100" step="1">
+      </div>
+      <div class="try-tools">
+        <button type="button" class="shop-button" id="place-eyes" hidden>Mark eye positions</button>
+        <button type="button" class="shop-button" id="clear-source" hidden>Clear photo</button>
+      </div>
+      <p class="try-note">Appearance preview. Check the physical fit and size in store.</p>
+    </div>
+  </div>
+</section>

@@ -5,9 +5,11 @@ from catalogue_tools import catalogue_tools
 from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test_page, store_panel, supplies
 from seo import page_head
 from vision import power_preview, with_power_preview
+from try_on import make_overlays
 
 def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, footer, dialog, dimensions, business, directions):
     make_photos(original,stage)
+    make_overlays(stage)
     model_folder = stage/'frames'
     model_folder.mkdir(exist_ok=True)
     header,hero = intro.split('<main id="main">',1)
@@ -24,6 +26,8 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             head = head.replace('href="'+active+'">','href="'+active+'" aria-current="page">',1)
         if path in ('index.html', 'eye-care.html', 'eye-test.html', 'contact-lenses.html'):
             head = head.replace('</head>', '<link rel="stylesheet" href="css/care.css">\n</head>')
+        if path == 'try-on.html':
+            head = head.replace('</head>', '<link rel="stylesheet" href="css/try-on.css">\n</head>')
         scripts = '<script src="js/modern-app.js" defer></script>'
         if script:
             scripts += '<script src="js/'+script+'" defer></script>'
@@ -39,7 +43,8 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     feature=by_key['montblanc-0254']
     homepage_catalogue=f'''<section class="shop-section" id="catalogue" aria-labelledby="home-frames"><div class="shop-wrap">
     <div class="shop-heading"><div><p class="shop-overline">From the collection</p><h2 id="home-frames">The frame <em>catalogue.</em></h2></div>
-    <a class="shop-button" href="catalogue.html">Browse all {len(models)} models <span aria-hidden="true">↗</span></a></div>
+    <div class="collection-actions"><a class="shop-button" href="catalogue.html">Browse all {len(models)} models <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="try-on.html">Virtual try-on ↗</a></div></div>
     <nav class="collection-links" aria-label="Shop departments"><a href="catalogue.html#type=Optical">Prescription glasses</a><a href="catalogue.html#type=Sun">Sunglasses</a><a href="#care-counter">Contacts &amp; care supplies</a></nav>
     <div class="shelf-layout"><a class="home-feature" href="{model_url(feature)}"><div class="feature-photo">{photo(feature)}</div>
     <div class="feature-caption"><div><p>Sun frames</p><h3>{feature['title']}</h3></div><span aria-hidden="true">↗</span></div></a>
@@ -79,10 +84,16 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <label class="shape-filter">Shape <select id="frame-shape"><option value="">All shapes</option>'''+options+'''</select></label>
         <div class="filter-summary"><p id="frame-count" role="status">12 models</p>
         <button type="button" class="reset-filters" hidden>Clear filters</button></div></div>'''
-    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare sizes and save frames to try in Basni, Jodhpur. <span class="catalogue-departments"><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>')
+    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare sizes and save frames to try in Basni, Jodhpur. <span class="catalogue-departments"><a href="try-on.html">Virtual try-on ↗</a><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>')
     active_size = '<div id="size-result" tabindex="-1" hidden><span></span><button type="button">Clear size</button></div>'
     catalogue += '<section class="shop-wrap catalogue-body" aria-label="Frame models">'+catalogue_tools()+active_size+filters+'<div class="catalogue-grid">'+''.join(card(by_key[k]) for k in display_order)+'</div><div id="empty-models" hidden><p>No frames match this combination.</p><button type="button" class="shop-button">Show all frames</button> <a class="text-link" id="missing-frame" href="https://wa.me/919784329999" target="_blank" rel="noopener">Ask the shop about a frame ↗</a></div></section>'
     page('catalogue.html','Spectacle Frames & Sunglasses in Jodhpur | Optical Planet','Browse TR90 spectacle frames and sunglasses, compare frame measurements and save a shortlist. Ask Optical Planet in Basni, Jodhpur which pairs you can try on.',catalogue,'catalogue.html','catalogue.js')
+    frame_options = ''.join(
+        f'<option value="{key}" data-colour="{escape(by_key[key]["colour"], quote=True)}" data-kind="{by_key[key]["kind"]}">{escape(by_key[key]["title"])}</option>'
+        for key in display_order)
+    fitting_room = (original / 'tools/templates/try-on.html').read_text(encoding='utf-8')
+    page('try-on.html', 'Virtual Frame Try-On | Optical Planet', 'Try optical frames and sunglasses on your face using a camera or photo. Compare catalogue models privately on your device.',
+         fitting_room.replace('FRAME_OPTIONS', frame_options), script='try-on.js')
     for m in models:
         optical = m['kind']=='Optical'
         materials = 'TR90' if optical else 'Sun frame'
@@ -109,7 +120,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <div class="model-viewer"><figure class="model-visual {'optical-image' if optical else 'sun-image'}">{photo(m,True)}
         <span class="loupe-layer" hidden aria-hidden="true"><span class="loupe-photo"></span></span></figure>
         <div class="model-photo-tools" hidden>{views}<button type="button" class="loupe-toggle" aria-pressed="false" aria-describedby="loupe-help"><i aria-hidden="true"></i>Magnify</button></div>
-        <p id="loupe-help" role="status"></p></div><section class="model-copy" aria-label="Frame details">
+        <p id="loupe-help" role="status"></p><a class="shop-button filled model-try-link" href="try-on.html?frame={m['key']}">Try on my face <span aria-hidden="true">↗</span></a></div><section class="model-copy" aria-label="Frame details">
         <dl class="facts"><div><dt>Model reference</dt><dd>{m['code']}</dd></div><div><dt>{'Material' if optical else 'Collection'}</dt><dd>{materials}</dd></div></dl>{sizes}
         <a class="shop-button filled" href="{enquiry(m)}" target="_blank" rel="noopener">Ask about this frame <span aria-hidden="true">↗</span></a>
         <div class="model-shortlist" data-model-keys="{' '.join(display_order)}" hidden>{save_button(m)}<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>

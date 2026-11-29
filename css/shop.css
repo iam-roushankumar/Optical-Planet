@@ -1,4 +1,6 @@
 .shop-wrap{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--gutter)}
+.collection-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.model-try-link{margin-top:12px}
 .shop-section{padding-block:clamp(52px,6.1vw,96px)}
 .catalogue-departments{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px}
 .catalogue-departments a,.model-note a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
