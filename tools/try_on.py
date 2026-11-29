@@ -34,7 +34,7 @@ def optical_front(source, model):
     alpha *= (rows >= edge - .6) & (rows < bottom)
     alpha[:, (x < 0) | (x > 1)] = 0
     # Discard detached temple tips above the brow while keeping thin rims.
-    support = Image.fromarray(((alpha > 0) | (rows > edge + 2)).astype('uint8'))
+    support = Image.fromarray(((alpha > 0) | (rows > edge + 2)).astype('uint8')).copy()
     ImageDraw.floodfill(support, (source.width // 2, source.height - 1), 2)
     alpha *= np.asarray(support) == 2
     colour = 255 - (255 - rgb) / np.maximum(alpha[:, :, None], .01)
@@ -94,4 +94,7 @@ def make_overlays(site):
                 overlay = optical_front(source, model)
         else:
             overlay = sun_front(site, model)
+        clear, solid = overlay.getchannel('A').getextrema()
+        if clear != 0 or solid < 64:
+            raise ValueError(f'{key} needs both a transparent background and a visible frame')
         overlay.save(folder / (key + '.webp'), lossless=True, method=6)
