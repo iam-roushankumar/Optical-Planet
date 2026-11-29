@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 from PIL import Image, ImageOps
 
 from frames import by_key, display_order, model_url
+from customer_care import CONTACT_LENS_PHOTO
 
 
 SITE = 'https://iam-roushankumar.github.io/Optical-Planet/'
@@ -29,7 +30,7 @@ PREVIEWS = {
     'index.html': SHOP_PHOTO,
     'eye-test.html': SHOP_PHOTO,
     'eye-care.html': ('images/studio/lab-lake.webp', 'Mountain peaks reflected in a lake'),
-    'contact-lenses.html': ('images/frames/contact-lens-case.webp', 'Pink contact lens case with left and right lids'),
+    'contact-lenses.html': CONTACT_LENS_PHOTO,
     'guide.html': ('images/studio/lab-desk.webp', 'Laptop on a desk beside a plant'),
     'catalogue.html': ('images/catalogue/montblanc-0254.webp', 'Montblanc 0254 sunglasses from the frame catalogue'),
     'gallery.html': ('images/studio/optical-still.webp', 'Two pairs of optical frames in the eyewear gallery'),

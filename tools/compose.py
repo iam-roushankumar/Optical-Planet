@@ -163,6 +163,7 @@ credit_head = intro[:intro.index('<header')].replace('<!-- page metadata -->', p
     'Find the photographers, original images and licences for the frame carousel, fitting guide and editorial photography at Optical Planet.', business))
 lead = '<header class="masthead"><div class="masthead__inner"><a class="masthead__wordmark" href="index.html">'+brand+'</a><a class="text-link" href="index.html">Return to the studio ↗</a></div></header>'
 editorial = [
+ ('Nataliya Vaitkevich','Soft contact lens on a fingertip','https://www.pexels.com/photo/5843354/'),
  ('Fitnoz Eyewear','Rose square sunglasses','https://www.pexels.com/photo/40474278/'),
  ('Alax Matias','Fitting portrait','https://www.pexels.com/photo/17042257/'),
  ('Ksenia Chernaya','Optical fitting','https://www.pexels.com/photo/5752319/'),

@@ -35,16 +35,25 @@ def store_panel(business, directions):
       </div></dialog></template>'''
 
 
+CONTACT_LENS_PHOTO = ('images/studio/contact-lens.webp', 'A clear soft contact lens resting on a fingertip')
+
+
+def contact_lens_photo(sizes, loading):
+    src, alt = CONTACT_LENS_PHOTO
+    return f'''<img src="{src}" srcset="images/studio/contact-lens-480.webp 480w, {src} 1200w"
+      sizes="{sizes}" width="1200" height="840" loading="{loading}" decoding="async" alt="{alt}">'''
+
+
 supplies = f'''
 <section class="shop-section care-counter" id="care-counter" aria-labelledby="counter-heading">
   <div class="shop-wrap">
     <div class="shop-heading"><div><p class="shop-overline">In the shop</p><h2 id="counter-heading">Contacts &amp; <em>care supplies.</em></h2></div></div>
     <div class="counter-grid">
       <article class="contact-feature">
-        <div><h3><a href="contact-lenses.html">Contact lenses</a></h3><p>Trying contacts for the first time or replacing a box? <a class="contact-inline" href="contact-lenses.html">Plan your contact lens visit.</a></p>
+        <div class="contact-photo">{contact_lens_photo('auto, (max-width: 760px) 92vw, 26vw', 'lazy')}</div>
+        <div class="contact-feature-copy"><h3><a href="contact-lenses.html">Contact lenses</a></h3><p>Trying contacts for the first time or replacing a box? <a class="contact-inline" href="contact-lenses.html">Plan your contact lens visit.</a></p>
         {shop_link('Ask about contacts', 'I’m interested in contact lenses. Could you tell me about fitting and the options you carry?')}
         <a class="product-care-tip" href="eye-care.html#contact-care">Contact lens care guide</a></div>
-        <img src="images/frames/contact-lens-case.webp" width="571" height="551" loading="lazy" alt="Pink contact lens case with left and right lids">
       </article>
       <div class="supply-list">
         <article><h3>Spectacle cleaning kits</h3><p>Ask which cleaner and cloth suit the coating on your glasses.</p>
@@ -107,9 +116,9 @@ def contact_lens_page():
     refill = shop_link('Check a replacement box', 'I already wear contact lenses. Could you confirm whether you carry my prescribed lenses, the pack size and the price?')
     return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Studio</a><span aria-hidden="true">/</span><span>Contact lenses</span></nav>
       <div class="test-layout"><div class="test-intro"><p class="shop-overline">Basni, Jodhpur</p>
-        <h1>Contact <em>lenses.</em></h1><p>Getting your first pair or down to your last box? Ask Optical Planet about fitting or check a specific lens before you visit Madhuban Main Road.</p></div>
+        <h1>Contact <em>lenses.</em></h1><p>Getting your first pair or down to your last box? Ask Optical Planet about fitting or check a specific lens before you visit Madhuban Main Road.</p>
+        <div class="contact-portrait">{contact_lens_photo('(max-width: 760px) 92vw, (max-width: 1536px) 45vw, 690px', 'eager')}</div></div>
       <section class="visit-planner contact-options" aria-labelledby="contact-options-title">
-        <img src="images/frames/contact-lens-case.webp" width="571" height="551" alt="Pink contact lens case with left and right lids">
         <h2 id="contact-options-title">First pair or refill?</h2>
         <h3>Trying contacts</h3><p>Contact lenses sit directly on the eye. Bring your glasses and ask how to get a contact lens prescription and fitting. Your spectacle power alone doesn’t tell you which lens fits.</p>{first}
         <h3>Replacing a box</h3><p>Bring your current contact lens prescription and the box. The label identifies the lens name, power, base curve and diameter. Ask the shop to confirm the exact lens and price.</p>{refill}
