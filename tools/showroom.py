@@ -65,7 +65,6 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     simulator = '''<section class="shop-section simulator-section" id="vision-simulator" aria-labelledby="vision-title"><div class="shop-wrap">
         <div class="vision-heading"><h2 id="vision-title">Vision <em>simulator.</em></h2><p>Change the lens power and compare the distance view with the reading card up close.</p></div>''' + widget + '''
         <details class="home-lenses"><summary>Compare polarised, anti-glare and blue-cut lenses</summary>''' + home_lab + '''</details></div></section>'''
-    hero = hero.replace('href="#catalogue"','href="catalogue.html"').replace('Explore eyewear <span aria-hidden="true">↘</span></a>', 'Explore eyewear <span aria-hidden="true">↘</span></a> <a class="hero-test" href="eye-test.html">Plan an eye test <span aria-hidden="true">↗</span></a>')
     page('index.html','Optical Shop in Basni, Jodhpur | Optical Planet','Find prescription glasses, sunglasses, contact lenses and eye tests at Optical Planet on Madhuban Main Road, Basni, Jodhpur. Open daily from 10 am to 9 pm.',hero+utility+homepage_catalogue+supplies+simulator+care_entry+desk+visit,script='studio.js')
     page('eye-care.html','Eye Care for Screen Work & Daily Life | Optical Planet','Set up a comfortable screen, try the 20-20-20 break timer and learn how to care for glasses and contact lenses. Find routines for study, driving and outdoor work.',eye_care_page(),'eye-care.html','care.js')
     page('eye-test.html','Eye Test for Spectacle Power in Basni, Jodhpur | Optical Planet','Plan a spectacle power check on Madhuban Main Road in Basni, Jodhpur. See what to bring and ask the shop on WhatsApp to confirm an eye test time and fee.',eye_test_page(),script='care.js')
@@ -108,11 +107,12 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             <button type="button" aria-pressed="true" data-photo-file="{m['key']}.webp">Front</button>
             <button type="button" aria-pressed="false" data-photo-file="{m['angle_file']}" data-photo-alt="{escape(m['title']+' viewed at a three-quarter angle',quote=True)}" data-width="{m['angle_width']}" data-height="{m['angle_height']}">Angled</button></div>'''
         section = f'''<div class="shop-wrap model-page">{crumbs}<a href="catalogue.html">Catalogue</a><span aria-hidden="true">/</span><span>{m['title']}</span></nav>
-        <div class="model-spread"><div class="model-viewer"><figure class="model-visual {'optical-image' if optical else 'sun-image'}">{photo(m,True)}
+        <div class="model-spread"><header class="model-heading">
+        <p class="shop-overline">{'Optical frames' if optical else 'Sunglasses'}</p><h1>{m['title']}</h1><p class="model-shape">{m['shape']} · {colours}</p></header>
+        <div class="model-viewer"><figure class="model-visual {'optical-image' if optical else 'sun-image'}">{photo(m,True)}
         <span class="loupe-layer" hidden aria-hidden="true"><span class="loupe-photo"></span></span></figure>
         <div class="model-photo-tools" hidden>{views}<button type="button" class="loupe-toggle" aria-pressed="false" aria-describedby="loupe-help"><i aria-hidden="true"></i>Magnify</button></div>
-        <p id="loupe-help" role="status"></p></div><section class="model-copy">
-        <p class="shop-overline">{'Optical frames' if optical else 'Sunglasses'}</p><h1>{m['title']}</h1><p class="model-shape">{m['shape']} · {colours}</p>
+        <p id="loupe-help" role="status"></p></div><section class="model-copy" aria-label="Frame details">
         <dl class="facts"><div><dt>Model reference</dt><dd>{m['code']}</dd></div><div><dt>{'Material' if optical else 'Collection'}</dt><dd>{materials}</dd></div></dl>{sizes}
         <a class="shop-button filled" href="{enquiry(m)}" target="_blank" rel="noopener">Ask about this frame <span aria-hidden="true">↗</span></a>
         <div class="model-shortlist" data-model-keys="{' '.join(display_order)}" hidden>{save_button(m)}<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>

@@ -233,9 +233,30 @@
   .contact-feature { grid-template-columns: minmax(0, 1.6fr) minmax(75px, .75fr); }
 }
 @media (max-width: 400px) {
-  .hero-test { margin-left: 6px; font-size: 13px; }
-  .collection-links { gap: 0 14px; }
-  .collection-links a { font-size: 14px; }
   .care-hero-copy h1, .test-intro h1 { font-size: 56px; }
   .contact-feature { grid-template-columns: minmax(0, 1fr) 66px; gap: 6px; padding: 16px; }
+}
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .cover__actions .hero-test { margin: 0; font-size: 14px; }
+}
+@media (max-width: 550px) {
+  .collection-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-block: 1px solid var(--hair);
+    margin: 0 0 16px;
+  }
+  .collection-links a { justify-content: center; text-align: center; padding: 8px; border: 0; font-size: 14px; line-height: 1.25; }
+  .collection-links a + a { border-left: 1px solid var(--hair); }
+  .collection-links a::after { content: none; }
+  .routine-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .test-page { padding-top: 4px; }
+  .test-layout { padding-top: 10px; gap: 20px; }
+  .visit-planner form .shop-button { justify-self: stretch; }
+}
+@media (max-width: 359px) {
+  .cover__actions { column-gap: 10px; }
+  .cover__actions .cover__cta { padding-inline: 12px; gap: 6px; }
+  .cover__actions .hero-test span { display: none; }
 }

@@ -65,8 +65,6 @@ intro = '''<!doctype html>
   <div class="cover__copy">
     <p class="kicker"><i class="target-mark" aria-hidden="true"></i> Optical shop <span>/</span> Basni, Jodhpur</p>
     <h1 id="cover-title"><span>Frame</span> <em>of mind.</em></h1>
-    <p class="cover__intro">Try on prescription glasses and sunglasses, or visit our Basni shop for a spectacle power check.</p>
-    <a class="cover__cta" href="#catalogue">Explore eyewear <span aria-hidden="true">↘</span></a>
   </div>
   <div class="display-case" role="group" aria-label="Featured frame viewer">
     <div class="display-case__ground" aria-hidden="true"></div>
@@ -79,6 +77,11 @@ intro = '''<!doctype html>
       <div aria-live="polite" aria-atomic="true" class="look-caption"><span class="look-count" id="look-count">01 / 03</span><span class="look-name" id="look-name">FIRST-LOOK-NAME</span></div>
       <div class="look-controls"><button type="button" class="look-playback" aria-label="Pause slideshow" title="Pause slideshow" data-playing="true"><i aria-hidden="true"></i></button><button type="button" aria-label="Previous featured frame" data-step="-1">←</button><button type="button" aria-label="Next featured frame" data-step="1">→</button></div>
     </div>
+  </div>
+  <div class="cover__details">
+    <p class="cover__intro">Try on prescription glasses and sunglasses, or visit our Basni shop for a spectacle power check.</p>
+    <div class="cover__actions"><a class="cover__cta" href="catalogue.html">Explore eyewear <span aria-hidden="true">↘</span></a>
+    <a class="hero-test" href="eye-test.html">Plan an eye test <span aria-hidden="true">↗</span></a></div>
   </div>
  </div>
  <script type="application/json" id="featured-frames">FEATURED-FRAMES</script>

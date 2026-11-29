@@ -92,14 +92,31 @@
   });
 })();
 
+// Build the phone picker from the same controls used on wider screens.
+function topicPicker(group, label, controls, valueOf, onChange) {
+  const field = document.createElement('label');
+  field.className = 'mobile-picker';
+  field.append(label);
+  const select = document.createElement('select');
+  for (const control of controls) {
+    select.add(new Option(control.firstChild.textContent.trim(), valueOf(control)));
+  }
+  select.addEventListener('change', () => onChange(select.value));
+  field.append(select);
+  group.prepend(field);
+  return select;
+}
+
 (function fittingGuide() {
   const menu = document.querySelector('.guide-menu');
   if (!menu) return;
   const links = [...menu.querySelectorAll('a')];
   const panels = links.map(a=>document.getElementById(a.hash.slice(1)));
+  const picker = topicPicker(menu, 'Guide topic', links, link => link.hash, hash => { location.hash = hash; });
   function openTopic(scroll) {
     const target = document.getElementById(location.hash.slice(1));
     const active = panels.find(p=>p===target || (target && p.contains(target))) || panels[0];
+    picker.value = '#' + active.id;
     panels.forEach((panel,i)=>{
       panel.hidden = panel!==active;
       if (panel===active) links[i].setAttribute('aria-current','true');
@@ -118,6 +135,8 @@
   const more = document.getElementById('galleryMore');
   const galleryCount = document.getElementById('archiveCount');
   const filters = [...document.querySelectorAll('.archive__filter')];
+  const picker = topicPicker(document.querySelector('.archive__filters'), 'Photo category', filters,
+    filter => filter.dataset.filter, value => filters.find(filter => filter.dataset.filter === value).click());
   function countPhotos() {
     const total = gallery.querySelectorAll('.archive__item:not([hidden])').length;
     galleryCount.textContent = total + (total === 1 ? ' photo' : ' photos');
@@ -132,7 +151,10 @@
     expandGallery();
     gallery.querySelector('.archive__item:nth-child(9) a')?.focus();
   });
-  filters.forEach(filter => filter.addEventListener('click', expandGallery));
+  filters.forEach(filter => filter.addEventListener('click', () => {
+    picker.value = filter.dataset.filter;
+    expandGallery();
+  }));
   countPhotos();
 })();
 
