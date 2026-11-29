@@ -1,5 +1,6 @@
 .shop-wrap{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--gutter)}
 .shop-section{padding-block:clamp(52px,6.1vw,96px)}
+.catalogue-care-link{display:block;width:fit-content;margin-top:8px;padding-block:5px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .shop-overline,.frame-caption>p,.feature-caption p,.spec-heading,.size-table dt,.facts dt{
   font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase
 }

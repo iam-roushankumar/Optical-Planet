@@ -2,6 +2,7 @@ from html import escape
 import re
 from frames import by_key, card, display_order, enquiry, make_photos, model_url, models, photo, save_button
 from catalogue_tools import catalogue_tools
+from customer_care import care_entry, eye_care_page, eye_test_page, supplies
 from vision import power_preview, with_power_preview
 
 def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, end, dimensions):
@@ -10,7 +11,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     model_folder.mkdir(exist_ok=True)
     header,hero = intro.split('<main id="main">',1)
     header = header.replace('<link rel="stylesheet" href="css/studio.css">','<link rel="stylesheet" href="css/studio.css">\n  <link rel="stylesheet" href="css/shop.css">')
-    primary_nav = '''<a href="catalogue.html">Catalogue</a><a href="guide.html">Fitting guide</a><a href="#vision-simulator">Vision simulator</a><a href="guide.html#examination">Eye care</a><a href="gallery.html">Gallery</a>'''
+    primary_nav = '''<a href="catalogue.html">Catalogue</a><a href="guide.html">Fitting guide</a><a href="#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>'''
     header = re.sub(r'(<nav class="masthead__nav"[^>]*>).*?(?=<div class="social-links)',lambda m:m[1]+'\n    '+primary_nav+'\n    ',header,flags=re.S)
     footer = end[end.index('<footer>'):end.index('</footer>')+9]
     dialog = end[end.index('<dialog'):end.index('</dialog>')+9]
@@ -22,6 +23,9 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         if active:
             head = head.replace('href="'+active+'">','href="'+active+'" aria-current="page">',1)
         foot = footer if path=='index.html' else footer.replace('class="footer-logo" href="#top"','class="footer-logo" href="index.html"')
+        foot = foot.replace('<a href="credits.html">', '<a href="eye-test.html">Plan an eye test</a><a href="credits.html">')
+        if path in ('index.html', 'eye-care.html', 'eye-test.html'):
+            head = head.replace('</head>', '<link rel="stylesheet" href="css/care.css">\n</head>')
         scripts = '<script src="js/modern-app.js" defer></script>'
         if script:
             scripts += '<script src="js/'+script+'" defer></script>'
@@ -36,6 +40,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     homepage_catalogue=f'''<section class="shop-section" id="catalogue" aria-labelledby="home-frames"><div class="shop-wrap">
     <div class="shop-heading"><div><p class="shop-overline">From the collection</p><h2 id="home-frames">The frame <em>catalogue.</em></h2></div>
     <a class="shop-button" href="catalogue.html">Browse all {len(models)} models <span aria-hidden="true">↗</span></a></div>
+    <nav class="collection-links" aria-label="Shop departments"><a href="catalogue.html#type=Optical">Prescription glasses</a><a href="catalogue.html#type=Sun">Sunglasses</a><a href="#care-counter">Contacts &amp; care supplies</a></nav>
     <div class="shelf-layout"><a class="home-feature" href="{model_url(feature)}"><div class="feature-photo">{photo(feature)}</div>
     <div class="feature-caption"><div><p>Sun frames</p><h3>{feature['title']}</h3></div><span aria-hidden="true">↗</span></div></a>
     <div class="shelf-list">{''.join(card(by_key[k],True) for k in ['tr90-9519','tr90-9502','tom-ford-0278'])}</div></div></div></section>'''
@@ -43,7 +48,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     <figure class="desk-photo"><img src="images/optimised/photo-13.webp" width="960" height="1280" loading="lazy" alt="Transparent optical frame with orange temples held up at the shop counter"><img class="desk-inset" src="images/optimised/photo-7.webp" width="1200" height="1200" loading="lazy" alt="Rimless glasses with an Optical Planet case and lens-care cloth"></figure>
     <div class="desk-copy"><p class="shop-overline">In-store services</p><h2 id="desk-title">At the <em>fitting desk.</em></h2>
     <a href="guide.html#fitting-chart"><div><h3>Frame fitting</h3><p>Explore shapes, then try the bridge and temple fit in person.</p></div><span aria-hidden="true">↗</span></a>
-    <a href="guide.html#examination"><div><h3>Eye testing</h3><p>See what to bring and enquire about a time with the shop.</p></div><span aria-hidden="true">↗</span></a>
+    <a href="eye-test.html"><div><h3>Eye testing</h3><p>See what to bring and enquire about a time with the shop.</p></div><span aria-hidden="true">↗</span></a>
     <a href="guide.html#lens-lab"><div><h3>Prescription lenses</h3><p>Compare lens effects and explore ZEISS lenses and Crizal coatings.</p></div><span aria-hidden="true">↗</span></a></div></div></section>'''
     utility = '''<div class="store-strip"><div class="shop-wrap"><a href="#where-to-find-us"><i aria-hidden="true"></i> Basni, Jodhpur <span aria-hidden="true">↘</span></a><span>Open daily · 10 am – 9 pm</span><a href="https://wa.me/919784329999">Ask the shop <span aria-hidden="true">↗</span></a></div></div>'''
     visit = visit.replace('class="section visit"','class="section visit store-address"').replace('Visit Optical Planet','The Jodhpur store').replace('See you in<br><em>Jodhpur.</em>','Visit <em>Optical Planet.</em>').replace('Enquire on WhatsApp','Message the store')
@@ -56,7 +61,10 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     simulator = '''<section class="shop-section simulator-section" id="vision-simulator" aria-labelledby="vision-title"><div class="shop-wrap">
         <div class="vision-heading"><h2 id="vision-title">Vision <em>simulator.</em></h2><p>Change the lens power and compare the distance view with the reading card up close.</p></div>''' + widget + '''
         <details class="home-lenses"><summary>Compare polarised, anti-glare and blue-cut lenses</summary>''' + home_lab + '''</details></div></section>'''
-    page('index.html','Optical Planet — Eyewear & Eye Care in Jodhpur','Explore the frame catalogue, eye testing and lens fittings at Optical Planet in Basni, Jodhpur.',hero.replace('href="#catalogue"','href="catalogue.html"')+utility+homepage_catalogue+simulator+desk+visit,script='studio.js')
+    hero = hero.replace('href="#catalogue"','href="catalogue.html"').replace('Explore eyewear <span aria-hidden="true">↘</span></a>', 'Explore eyewear <span aria-hidden="true">↘</span></a> <a class="hero-test" href="eye-test.html">Plan an eye test <span aria-hidden="true">↗</span></a>')
+    page('index.html','Optical Planet — Eyewear & Eye Care in Jodhpur','Explore prescription glasses, sunglasses, contact lenses, spectacle care and eye testing at Optical Planet in Basni, Jodhpur.',hero+utility+homepage_catalogue+supplies+simulator+care_entry+desk+visit,script='studio.js')
+    page('eye-care.html','Everyday eye care & screen breaks — Optical Planet','Practical routines for desk work, studying, driving and outdoor work, plus contact lens care and a guided screen break.',eye_care_page(),'eye-care.html','care.js')
+    page('eye-test.html','Plan an eye test in Basni, Jodhpur — Optical Planet','Plan an in-store spectacle power check, see what to bring and ask Optical Planet in Basni to confirm your preferred visit time.',eye_test_page(),script='care.js')
 
     crumbs = '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Studio</a><span aria-hidden="true">/</span>'
     def page_intro(name,title,description):
@@ -67,7 +75,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         for kind,label in [('All','All frames'),('Optical','Optical'),('Sun','Sunglasses')])+'''</div>
         <label class="shape-filter">Shape <select id="frame-shape"><option value="">All shapes</option>'''+options+'''</select></label>
         <p id="frame-count" role="status">12 models</p></div>'''
-    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Explore optical frames and sunglasses for your next visit to our Jodhpur store.')
+    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Explore optical frames and sunglasses for your next visit to our Jodhpur store. <a class="catalogue-care-link" href="index.html#care-counter">Looking for contacts or cleaning supplies? ↗</a>')
     active_size = '<div id="size-result" tabindex="-1" hidden><span></span><button type="button">Clear size</button></div>'
     catalogue += '<section class="shop-wrap catalogue-body" aria-label="Frame models">'+catalogue_tools()+active_size+filters+'<div class="catalogue-grid">'+''.join(card(by_key[k]) for k in display_order)+'</div><div id="empty-models" hidden><p>No frames match this combination.</p><button type="button" class="shop-button">Show all frames</button></div></section>'
     page('catalogue.html','Frame catalogue — Optical Planet, Jodhpur','Browse optical frames and sunglasses by style, colour and frame shape. See model specifications and enquire about trying a pair in store.',catalogue,'catalogue.html','catalogue.js')
@@ -103,7 +111,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <div class="model-bottom"><a class="text-link" href="catalogue.html">← Back to catalogue</a><a class="text-link" href="index.html#where-to-find-us">Visit the store ↗</a></div></div>'''
         page(model_url(m),m['title']+' — Optical Planet frame catalogue',m['title']+' frame details, catalogue photography and fitting enquiries in Jodhpur.',section,'catalogue.html','catalogue.js')
 
-    exam = exam.replace('href="#request"', 'href="https://wa.me/919784329999?text=Hello%20Optical%20Planet%2C%20when%20could%20I%20visit%20for%20an%20eye%20test%3F" target="_blank" rel="noopener"')
+    exam = exam.replace('href="#request"', 'href="eye-test.html"')
     exam = with_power_preview(exam,widget)
     topics=[('fitting-chart','Frame fitting',finder),('lens-lab','Lens comparison',lab),('two-names','ZEISS &amp; Crizal',brands),('examination','Eye tests',exam),('marginalia','Common questions',faq)]
     guide=page_intro('Fitting guide','The fitting <em>guide.</em>','Choose a topic to explore frame fit, prescription lenses or your next eye test.')
