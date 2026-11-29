@@ -6,7 +6,7 @@ from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test
 from seo import page_head
 from vision import power_preview, with_power_preview
 
-def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, end, dimensions, business, directions):
+def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, footer, dialog, dimensions, business, directions):
     make_photos(original,stage)
     model_folder = stage/'frames'
     model_folder.mkdir(exist_ok=True)
@@ -14,8 +14,6 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     header = header.replace('<link rel="stylesheet" href="css/studio.css">','<link rel="stylesheet" href="css/studio.css">\n  <link rel="stylesheet" href="css/shop.css">')
     primary_nav = '''<a href="catalogue.html">Catalogue</a><a href="guide.html">Fitting guide</a><a href="#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>'''
     header = re.sub(r'(<nav class="masthead__nav"[^>]*>).*?(?=<div class="social-links)',lambda m:m[1]+'\n    '+primary_nav+'\n    ',header,flags=re.S)
-    footer = end[end.index('<footer>'):end.index('</footer>')+9]
-    dialog = end[end.index('<dialog'):end.index('</dialog>')+9]
     quick_visit = store_panel(business, directions)
     pages = []
     def page(path,title,description,body,active=None,script=None,extra='',model=None):
@@ -24,8 +22,6 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             head = head.replace('href="#top" aria-label="Optical Planet home"','href="index.html" aria-label="Optical Planet home"').replace('href="#where-to-find-us"','href="index.html#where-to-find-us"').replace('href="#vision-simulator"','href="index.html#vision-simulator"')
         if active:
             head = head.replace('href="'+active+'">','href="'+active+'" aria-current="page">',1)
-        foot = footer if path=='index.html' else footer.replace('class="footer-logo" href="#top"','class="footer-logo" href="index.html"')
-        foot = foot.replace('<a href="credits.html">', '<a href="eye-test.html">Plan an eye test</a><a href="credits.html">')
         if path in ('index.html', 'eye-care.html', 'eye-test.html', 'contact-lenses.html'):
             head = head.replace('</head>', '<link rel="stylesheet" href="css/care.css">\n</head>')
         scripts = '<script src="js/modern-app.js" defer></script>'
@@ -33,7 +29,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             scripts += '<script src="js/'+script+'" defer></script>'
         if path=='index.html':
             scripts += '<script src="js/shop.js" defer></script>'
-        output = head+'<main id="main">'+body+'</main>'+foot+extra+quick_visit+scripts+'</body></html>'
+        output = head+'<main id="main">'+body+'</main>'+footer+extra+quick_visit+scripts+'</body></html>'
         if path.startswith('frames/'):
             output = re.sub(r'(href|src)="(?!#|https?:|mailto:|tel:)([^"]+)"',r'\1="../\2"',output)
         output = re.sub(r'href="(\.\./)?index\.html(?=["#])', lambda m: 'href="' + (m[1] or './'), output)
@@ -74,7 +70,8 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     def page_intro(name,title,description):
         return '<div class="page-intro"><div class="shop-wrap">'+crumbs+'<span>'+name+'</span></nav><h1>'+title+'</h1><p>'+description+'</p></div></div>'
     options = ''.join('<option>'+escape(shape)+'</option>' for shape in sorted({m['shape'] for m in models}))
-    filters = '''<div class="catalogue-filters" hidden><label class="frame-search"><i aria-hidden="true"></i>
+    filters = '''<div class="category-anchor" id="type=Optical"></div><div class="category-anchor" id="type=Sun"></div>
+        <div class="catalogue-filters" hidden><label class="frame-search"><i aria-hidden="true"></i>
         <input id="frame-query" type="search" aria-label="Search frames by model, colour or shape" placeholder="Search model, colour or shape" maxlength="100" autocomplete="off" enterkeyhint="search"></label>
         <div class="kind-tabs" role="group" aria-label="Frame category">'''+''.join(
         f'<button type="button" data-filter-kind="{kind}" aria-pressed="{"true" if kind=="All" else "false"}">{label}</button>'

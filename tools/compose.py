@@ -1,10 +1,13 @@
 from pathlib import Path
+from datetime import date
+from html import escape
+from string import Template
 import re
 import json
 from lxml import html
 from PIL import Image
 from showroom import render_shop
-from customer_care import EYE_CARE_PHOTOS
+from customer_care import EYE_CARE_PHOTOS, clock_label
 from shapes import shape_guide
 from seo import page_head, shop_entity, write_sitemap
 
@@ -49,9 +52,9 @@ intro = '''<!doctype html>
   <link rel="icon" href="images/studio/orbit.png" type="image/png">
   <script>document.documentElement.className='js';</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead" id="top"><div class="masthead__inner">
+<header class="masthead"><div class="masthead__inner">
   <a class="masthead__wordmark" href="#top" aria-label="Optical Planet home">BRAND</a>
   <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
   <nav class="masthead__nav" id="nav" aria-label="Main navigation">
@@ -128,10 +131,6 @@ visit = '''<section class="section visit" id="where-to-find-us" aria-labelledby=
  <div class="visit-info"><div><h3>Find us</h3><address>4-gh-1 Madhuban Main Road, Shri Vifur Kripa,<br>1st Khari Ki Dhani, Sector C, Basni 1st Phase,<br>Jodhpur, Rajasthan 342005</address></div><div><h3>Opening hours</h3><p>Every day, 10:00 am – 9:00 pm</p></div><div><h3>Get in touch</h3><a href="https://wa.me/919784329999">+91 97843 29999 ↗</a><a href="mailto:opticalplanet9999@gmail.com">opticalplanet9999@gmail.com ↗</a><nav class="social-links" aria-label="Social media and contact">SOCIALS</nav></div></div>
  <details class="store-map" id="store-map" open><summary>Optical Planet location map</summary>MAP</details>
  </div></section>'''.replace('WHATSAPP',whatsapp).replace('DIRECTIONS',directions).replace('MAP',element('//*[@class="visit__map"]/iframe') + element('//*[@class="visit__map"]/figcaption/a')).replace('SOCIALS',socials)
-end = '''</main><footer><div class="footer-inner"><a class="footer-logo" href="#top" aria-label="Optical Planet home">BRAND</a><p>© <span id="year">2026</span> Optical Planet</p><a href="credits.html">Photo credits</a><a href="sitemap.xml">Sitemap</a><a href="#top">Back to top ↑</a></div></footer>
-DIALOG
-<script src="js/modern-app.js" defer></script><script src="js/studio.js" defer></script>
-</body></html>'''.replace('BRAND',brand).replace('DIALOG',element('//dialog'))
 def image_dimensions(match):
     tag = match[0]
     src = re.search(r'src="(images/studio/[^"]+)"',tag)
@@ -146,7 +145,16 @@ listing.pop('@context', None)
 profiles = [link.get('href') for link in html.fragments_fromstring(socials)
             if link.get('title') in ('Instagram', 'YouTube')]
 business = shop_entity(listing, doc.xpath('//*[@class="visit__map"]/figcaption/a')[0].get('href'), profiles)
-pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,end,image_dimensions,business,directions)
+address = business['address']
+hours = business['openingHoursSpecification']
+footer = Template((content/'footer.html').read_text(encoding='utf-8')).substitute(
+    street=escape(address['streetAddress']),
+    city=escape(f"{address['addressLocality']}, {address['addressRegion']} {address['postalCode']}"),
+    hours=f"{clock_label(hours['opens'])} – {clock_label(hours['closes'])}",
+    directions=directions, phone=escape(business['telephone']),
+    phone_label=re.sub(r'^(\+91)(\d{5})(\d{5})$', r'\1 \2 \3', business['telephone']),
+    email=escape(business['email']), socials=socials, year=date.today().year)
+pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,footer,element('//dialog'),image_dimensions,business,directions)
 
 credits = html.fromstring((content/'credits.html').read_text(encoding='utf-8'))
 lists = [html.tostring(x,encoding='unicode') for x in credits.xpath('//main//ul')]
@@ -174,6 +182,6 @@ credit_body += '''<h2>Featured sunglasses</h2><p>The carousel photographs have b
 <li>Oval spectacles by Auckland Museum. Photograph cropped and background tones adjusted. <a href="https://commons.wikimedia.org/wiki/File:Spectacles_(AM_67862-3).jpg">Original photograph</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
 <li>Round sunglasses by Archifashiondesign. <a href="https://www.pexels.com/photo/10220086/">Pexels photograph</a></li>
 <li>Frames by Fitnoz Eyewear on Pexels. <a href="https://www.pexels.com/photo/40474262/">Rectangular</a> · <a href="https://www.pexels.com/photo/40474285/">Square</a> · <a href="https://www.pexels.com/photo/40474275/">Cat-eye</a></li></ul>'''
-credit_body += '<h2>Editorial photography</h2><ul>'+''.join('<li>'+title+' · '+author+' · <a href="'+url+'">Pexels</a></li>' for author,title,url in editorial)+'</ul><h2>Lens lab photography</h2><ul>'+''.join('<li>'+title+' · <a href="https://images.unsplash.com/photo-'+photo+'">Original image</a> · <a href="https://unsplash.com/license">Unsplash licence</a></li>' for title,photo in lab_sources)+'</ul><p><a class="text-link" href="index.html">Back to Optical Planet ↗</a></p></div></main></body></html>'
-(site/'credits.html').write_text((credit_head+lead+credit_body).replace('href="index.html"', 'href="./"'),encoding='utf-8')
+credit_body += '<h2>Editorial photography</h2><ul>'+''.join('<li>'+title+' · '+author+' · <a href="'+url+'">Pexels</a></li>' for author,title,url in editorial)+'</ul><h2>Lens lab photography</h2><ul>'+''.join('<li>'+title+' · <a href="https://images.unsplash.com/photo-'+photo+'">Original image</a> · <a href="https://unsplash.com/license">Unsplash licence</a></li>' for title,photo in lab_sources)+'</ul></div></main>'
+(site/'credits.html').write_text((credit_head+lead+credit_body+footer+'</body></html>').replace('href="index.html', 'href="./'),encoding='utf-8')
 write_sitemap(site, [*pages, 'credits.html'])

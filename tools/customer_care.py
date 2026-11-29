@@ -11,12 +11,14 @@ def shop_link(label, message):
     return f'<a class="counter-link" href="{whatsapp(message)}" target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>'
 
 
+def clock_label(value):
+    return time.fromisoformat(value).strftime('%I:%M %p').lstrip('0').replace(':00', '').lower()
+
+
 def store_panel(business, directions):
     address = business['address']
     hours = business['openingHoursSpecification']
     start, end = hours['opens'], hours['closes']
-    def clock_label(value):
-        return time.fromisoformat(value).strftime('%I:%M %p').lstrip('0').replace(':00', '').lower()
     return f'''<template id="visit-template"><dialog class="visit-panel" aria-labelledby="quick-visit-heading">
       <header class="visit-panel-head"><div><p class="shop-overline">Basni, Jodhpur</p>
       <h2 id="quick-visit-heading">Visit <em>Optical Planet.</em></h2></div>

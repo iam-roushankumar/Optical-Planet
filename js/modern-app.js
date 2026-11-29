@@ -742,6 +742,15 @@
     var year = $('#year');
     if (year) year.textContent = String(new Date().getFullYear());
 
+    // Returning to the header should keep the current filter or guide in the URL.
+    var backToTop = $('.footer-top');
+    if (backToTop) backToTop.addEventListener('click', function (event) {
+      if (!location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      $('.masthead__wordmark').focus({preventScroll: true});
+      window.scrollTo({top: 0});
+    });
+
     /* The slip cannot submit. Belt and braces behind the disabled attributes,
        in case a browser extension or autofill re-enables a control. */
     var form = $('#requestForm');
