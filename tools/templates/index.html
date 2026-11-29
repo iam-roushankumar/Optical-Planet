@@ -1,0 +1,1028 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Optician","name":"Optical Planet","email":"opticalplanet9999@gmail.com","address":{"@type":"PostalAddress","streetAddress":"4-gh-1 Madhuban Main Road, Shri Vifur Kripa, 1st Khari Ki Dhani, Sector C, Basni 1st Phase","addressLocality":"Jodhpur","addressRegion":"Rajasthan","postalCode":"342005","addressCountry":"IN"},"sameAs":["https://wa.me/919784329999"]}</script></head><body><main><section class="section" id="lens-lab" aria-labelledby="lab-h">
+  <div class="sheet">
+    <div class="col-text section__head">
+      
+      <p class="eyebrow reveal">Choose your lenses</p>
+      <h2 id="lab-h" class="reveal" style="--i:1">The right lenses.<br><em>A different outlook.</em></h2>
+    </div>
+
+    <div class="lab__tabs" role="tablist" aria-label="Lens type">
+      <button class="lab__tab" role="tab" id="lab-pol" aria-selected="true" aria-controls="lab-info" data-mode="pol" type="button">Polarised</button>
+      <button class="lab__tab" role="tab" id="lab-ar" aria-selected="false" aria-controls="lab-info" data-mode="ar" type="button" tabindex="-1">Anti-glare</button>
+      <button class="lab__tab" role="tab" id="lab-blue" aria-selected="false" aria-controls="lab-info" data-mode="blue" type="button" tabindex="-1">Blue-cut</button>
+    </div>
+
+    <div class="lab__stage" id="labStage">
+      <svg class="lab__svg" id="labSvg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lens simulation: the area inside the lens shows the effect of the selected lens">
+        <defs>
+          <filter id="labWash"><feColorMatrix type="saturate" values=".5" /><feComponentTransfer><feFuncR type="linear" slope=".72" intercept=".32" /><feFuncG type="linear" slope=".72" intercept=".32" /><feFuncB type="linear" slope=".72" intercept=".32" /></feComponentTransfer></filter>
+          <filter id="labPolar"><feColorMatrix type="saturate" values="1.5" /><feComponentTransfer><feFuncR type="gamma" exponent="1.2" /><feFuncG type="gamma" exponent="1.15" /><feFuncB type="gamma" exponent="1.1" /></feComponentTransfer></filter>
+          <filter id="labHarsh"><feColorMatrix type="matrix" values="0.85 0 0 0 0  0 0.92 0 0 0.02  0.05 0.1 1.15 0 0.08  0 0 0 1 0" /></filter>
+          <filter id="labBlueCut"><feColorMatrix type="matrix" values="1.04 0.04 0 0 0.02  0 1 0 0 0.01  0 0 0.68 0 0  0 0 0 1 0" /></filter>
+          <filter id="labSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" /></filter>
+          <linearGradient id="labSkyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dbdf5" /><stop offset="1" stop-color="#e3f3ff" /></linearGradient>
+          <linearGradient id="labWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a86b8" /><stop offset="1" stop-color="#0a3550" /></linearGradient>
+          <linearGradient id="labSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".92" /><stop offset=".5" stop-color="#eaf6ff" stop-opacity=".7" /><stop offset="1" stop-color="#cfe9ff" stop-opacity=".45" /></linearGradient>
+          <linearGradient id="labNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03040b" /><stop offset="1" stop-color="#121633" /></linearGradient>
+          <radialGradient id="labHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95" /><stop offset=".2" stop-color="#fff2c4" stop-opacity=".55" /><stop offset="1" stop-color="#fff2c4" stop-opacity="0" /></radialGradient>
+          <clipPath id="labClip"><circle id="labClipC" cx="600" cy="350" r="165" /></clipPath>
+
+          <g id="scPol">
+            <rect width="1200" height="345" fill="url(#labSkyDay)" />
+            <circle cx="930" cy="110" r="46" fill="#fff6d6" />
+            <path d="M0 300 Q150 240 300 290 T620 270 T900 290 T1200 260 V350 H0Z" fill="#3b7d55" />
+            <path d="M0 330 Q200 300 420 325 T820 320 T1200 315 V350 H0Z" fill="#245a3c" />
+            <rect y="340" width="1200" height="360" fill="url(#labWater)" />
+            <g fill="#082636" opacity=".85"><ellipse cx="300" cy="690" rx="170" ry="42" /><ellipse cx="740" cy="700" rx="230" ry="48" /><ellipse cx="1080" cy="680" rx="150" ry="36" /></g>
+            <g fill="#ff8a3d">
+              <path transform="translate(450 520)" d="M0 0 q30 -18 60 0 q-30 18 -60 0Z M58 0 l20 -13 v26Z" />
+              <path transform="translate(700 610) scale(1.3)" d="M0 0 q30 -18 60 0 q-30 18 -60 0Z M58 0 l20 -13 v26Z" />
+              <path transform="translate(880 470) scale(-.85 .85)" d="M0 0 q30 -18 60 0 q-30 18 -60 0Z M58 0 l20 -13 v26Z" />
+            </g>
+            <g transform="translate(330 356)"><path d="M-52 0 H52 L38 18 H-38Z" fill="#7a3b1e" /><path d="M2 0 V-62 L34 -6Z" fill="#fff" /></g>
+          </g>
+
+          <g id="scNight">
+            <rect width="1200" height="700" fill="url(#labNight)" />
+            <g fill="#0d1022"><rect x="0" y="140" width="180" height="260" /><rect x="190" y="200" width="140" height="200" /><rect x="860" y="160" width="150" height="240" /><rect x="1020" y="120" width="180" height="280" /></g>
+            <g fill="#ffd27a" opacity=".55"><rect x="30" y="180" width="14" height="18" /><rect x="90" y="240" width="14" height="18" /><rect x="220" y="240" width="14" height="18" /><rect x="900" y="200" width="14" height="18" /><rect x="1060" y="170" width="14" height="18" /><rect x="1120" y="250" width="14" height="18" /></g>
+            <path d="M0 330 H540 L0 700Z" fill="#0a0b12" /><path d="M660 330 H1200 V700Z" fill="#0a0b12" />
+            <path d="M540 330 H660 L1200 700 H0Z" fill="#17181f" />
+            <g fill="#d9d9d9"><path d="M597 345 h6 l2 20 h-10Z" /><path d="M594 395 h12 l4 40 h-20Z" /><path d="M588 480 h24 l8 80 h-40Z" /><path d="M578 620 h44 l10 80 h-64Z" /></g>
+            <rect x="515" y="398" width="170" height="50" fill="#22242e" />
+            <circle cx="546" cy="426" r="11" fill="#fff" /><circle cx="654" cy="426" r="11" fill="#fff" />
+            <circle cx="380" cy="238" r="8" fill="#fff3c4" /><circle cx="820" cy="238" r="8" fill="#fff3c4" />
+          </g>
+
+          <g id="scDesk">
+            <rect width="1200" height="700" fill="#151827" />
+            <circle cx="170" cy="170" r="110" fill="#2a2645" opacity=".6" />
+            <rect y="540" width="1200" height="160" fill="#3b2a20" />
+            <rect x="370" y="150" width="460" height="310" fill="#0c0d12" />
+            <rect x="388" y="168" width="424" height="274" fill="#eef3ff" />
+            <rect x="388" y="168" width="424" height="30" fill="#315f75" />
+            <g fill="#56628f"><rect x="412" y="222" width="190" height="12" /><rect x="412" y="246" width="210" height="10" /><rect x="412" y="266" width="170" height="10" /><rect x="412" y="286" width="200" height="10" /><rect x="412" y="306" width="150" height="10" /><rect x="412" y="336" width="380" height="10" /><rect x="412" y="356" width="360" height="10" /><rect x="412" y="376" width="380" height="10" /><rect x="412" y="396" width="260" height="10" /></g>
+            <rect x="640" y="222" width="150" height="96" fill="#e3a95c" />
+            <path d="M330 462 H870 L905 500 H295Z" fill="#2a2c36" />
+          </g>
+        </defs>
+
+        <g class="lab__scene is-on" data-mode="pol">
+          <use href="#scPol" filter="url(#labWash)" />
+          <rect y="340" width="1200" height="360" fill="url(#labSheen)" />
+          <g clip-path="url(#labClip)"><use href="#scPol" filter="url(#labPolar)" /></g>
+        </g>
+
+        <g class="lab__scene" data-mode="ar">
+          <use href="#scNight" />
+          <g filter="url(#labSoft)">
+            <circle cx="380" cy="238" r="90" fill="url(#labHalo)" /><circle cx="820" cy="238" r="90" fill="url(#labHalo)" />
+            <circle cx="546" cy="426" r="110" fill="url(#labHalo)" /><circle cx="654" cy="426" r="110" fill="url(#labHalo)" />
+          </g>
+          <g clip-path="url(#labClip)">
+            <use href="#scNight" />
+            <g opacity=".55"><circle cx="546" cy="426" r="22" fill="url(#labHalo)" /><circle cx="654" cy="426" r="22" fill="url(#labHalo)" /><circle cx="380" cy="238" r="16" fill="url(#labHalo)" /><circle cx="820" cy="238" r="16" fill="url(#labHalo)" /></g>
+          </g>
+        </g>
+
+        <g class="lab__scene" data-mode="blue">
+          <use href="#scDesk" filter="url(#labHarsh)" />
+          <ellipse cx="600" cy="310" rx="380" ry="270" fill="#5b7cff" opacity=".3" filter="url(#labSoft)" />
+          <g clip-path="url(#labClip)"><use href="#scDesk" filter="url(#labBlueCut)" /></g>
+        </g>
+
+        <g id="labRing" transform="translate(600 350)">
+          <circle r="165" fill="none" stroke="#F4EFE6" stroke-width="2" />
+          <circle r="173" fill="none" stroke="#F4EFE6" stroke-opacity=".3" stroke-width="1" />
+        </g>
+      </svg>
+
+      <div class="lab__hud">
+        <p class="lab__hud-name" id="labName">Polarised</p>
+        <p class="lab__hud-read" id="labRead">Reduced reflections</p>
+      </div>
+      <p class="lab__hint" data-js-only>Drag or tap to move the lens</p>
+    </div>
+
+    <div class="lab__info" id="lab-info" role="tabpanel" aria-labelledby="lab-pol" aria-live="polite">
+      <div>
+        <h3 id="labTitle">Polarised</h3>
+        <p id="labDesc">Glare bouncing off water, roads and car bonnets is blocked — colours look richer and you can even see beneath the surface of the water.</p>
+      </div>
+      <p class="lab__ideal"><span class="tag">Ideal for</span><br /><strong id="labIdeal">Driving · Beach · Fishing · Travel</strong></p>
+    </div>
+
+    <details class="lens-details"><summary>Compare six lens options</summary><div class="glossary">
+      <div class="glossary__term reveal"><span class="glossary__orb" style="--orb:#315f75" aria-hidden="true"></span><h3>Anti-glare</h3><p>Clearer night driving and fewer reflections in photographs.</p></div>
+      <div class="glossary__term reveal" style="--i:1"><span class="glossary__orb" style="--orb:#56b6ff" aria-hidden="true"></span><h3>Blue-cut</h3><p>Blue-light filtering options; ask which coating fits your needs.</p></div>
+      <div class="glossary__term reveal" style="--i:2"><span class="glossary__orb" style="--orb:#c9a27a" aria-hidden="true"></span><h3>Photochromic</h3><p>Clear indoors, darkens automatically in sunlight.</p></div>
+      <div class="glossary__term reveal" style="--i:3"><span class="glossary__orb" style="--orb:#8f6bff" aria-hidden="true"></span><h3>Progressive</h3><p>Near, middle and far vision in one seamless lens.</p></div>
+      <div class="glossary__term reveal" style="--i:4"><span class="glossary__orb" style="--orb:#2bb58a" aria-hidden="true"></span><h3>Thin &amp; light</h3><p>High-index lenses that keep strong powers slim.</p></div>
+      <div class="glossary__term reveal" style="--i:5"><span class="glossary__orb" style="--orb:#ff9a3c" aria-hidden="true"></span><h3>Polarised</h3><p>Cuts glare off roads and water for true colours.</p></div>
+    </div>
+  </details>
+</div>
+</section>
+<section class="section" id="two-names" aria-labelledby="two-names-h">
+  <div class="sheet">
+    <div class="col-text section__head">
+      
+      <p class="eyebrow reveal">Available at Optical Planet</p>
+      <h2 id="two-names-h" class="reveal" style="--i:1">Precision.<br /><em>In every detail.</em></h2>
+      <p class="section__intro reveal" style="--i:2">ZEISS prescription lenses and Crizal lens coatings are available here. We’ll help you choose an option for your prescription, your frames and your everyday routine.</p>
+    </div>
+
+    <div class="brands__spread">
+      <div class="brands__leaf reveal">
+        <div class="brand-visual"><img src="images/frames/glasses-metal-rectangle.webp" alt="Illustrative metal frame for ZEISS prescription lenses" loading="lazy" /><span>Frame shown for illustration</span></div><p class="brands__wordmark">ZEISS</p>
+        <p class="tag">Prescription lenses</p>
+        <h3>Lenses built around your vision.</h3>
+        <p>Explore ZEISS lens options for everyday wear, reading and changing viewing distances. We’ll explain which lens design suits your prescription and how you use your eyes.</p>
+        <ul class="brands__list">
+          <li><strong>Single vision:</strong> correction for one viewing distance.</li>
+          <li><strong>Progressive:</strong> near, intermediate and distance vision in one lens.</li>
+          <li><strong>Coating options:</strong> ask about anti-reflective coatings and easy-clean surfaces.</li>
+        </ul>
+        <div class="brands__actions">
+          <a class="btn btn--ghost btn--small" href="#request">Ask about ZEISS</a>
+          <a class="link-rule" href="https://www.zeiss.co.in/vision-care.html" target="_blank" rel="noopener noreferrer">Explore ZEISS</a>
+        </div>
+      </div>
+
+      <div class="brands__leaf brands__leaf--crizal reveal" style="--i:1">
+        <div class="brand-visual"><img src="images/frames/eyeglasses-titanium-black.webp" alt="Illustrative frame for Crizal lens coatings" loading="lazy" /><span>Frame shown for illustration</span></div><p class="brands__wordmark">Crizal</p>
+        <p class="tag">Anti-reflective coatings by Essilor</p>
+        <h3>Less reflection. More clarity.</h3>
+        <p>Crizal is Essilor’s range of lens coatings. Choose a coating alongside your prescription lenses to reduce reflections and help keep your lenses clear through daily wear.</p>
+        <ul class="brands__list">
+          <li><strong>Reduced reflections:</strong> less reflected light on the lens surface.</li>
+          <li><strong>Everyday care:</strong> options designed to resist smudges and make cleaning easier.</li>
+          <li><strong>Surface protection:</strong> ask about scratch resistance and water-repellent features.</li>
+        </ul>
+        <div class="brands__actions">
+          <a class="btn btn--ghost btn--small" href="#request">Ask about Crizal</a>
+          <a class="link-rule" href="https://www.essilor.com/in-en/" target="_blank" rel="noopener noreferrer">Explore Essilor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-full">
+      <p class="section__intro" ><small>Features vary by lens and coating. Ask in store about the exact product, compatibility, pricing and current availability.</small></p>
+    </div>
+  </div>
+</section>
+<section class="section" id="examination" aria-labelledby="exam-h">
+  <div class="sheet">
+    
+    <div class="col-text section__head" >
+      
+      <p class="eyebrow reveal">Eye testing</p>
+      <h2 id="exam-h" class="reveal" style="--i:1">Your power, <em>measured precisely.</em></h2>
+      <p class="u-lead reveal" style="--i:2">Every great pair starts with an accurate prescription. Ask in store about test availability, duration and pricing.</p>
+    </div>
+
+    <div class="exam__grid">
+      <div>
+        <ol class="exam__steps">
+          <li class="exam__step reveal"><span class="exam__step-num" aria-hidden="true">01</span><div><h4>Computerised check</h4><p>An auto-refractometer gives a fast, accurate starting reading.</p></div></li>
+          <li class="exam__step reveal" style="--i:1"><span class="exam__step-num" aria-hidden="true">02</span><div><h4>Subjective refraction</h4><p>Lens by lens, we fine-tune until the letters are crisp for you.</p></div></li>
+          <li class="exam__step reveal" style="--i:2"><span class="exam__step-num" aria-hidden="true">03</span><div><h4>Lens advice</h4><p>Single vision, bifocal or progressive — explained simply, no upselling.</p></div></li>
+          <li class="exam__step reveal" style="--i:3"><span class="exam__step-num" aria-hidden="true">04</span><div><h4>Fitting &amp; aftercare</h4><p>Measured, fitted and adjusted. Ask about adjustment and aftercare options.</p></div></li>
+        </ol>
+        <a class="btn btn--primary" href="#request" >Plan your eye test</a>
+      </div>
+
+      <div class="exam__instrument">
+        
+
+        <div class="exam__chart" id="examChart" aria-hidden="true">
+          <p class="exam__row" style="--row-size:3.4rem">E</p>
+          <p class="exam__row" style="--row-size:2.4rem">F P</p>
+          <p class="exam__row" style="--row-size:1.7rem">T O Z</p>
+          <p class="exam__row" style="--row-size:1.25rem">L P E D</p>
+          <p class="exam__row" style="--row-size:0.95rem">P E C F D</p>
+          <p class="exam__row" style="--row-size:0.78rem">E D F C Z P</p>
+        </div>
+
+        <div class="exam__rule-wrap">
+          <div class="rule rule--instrument" aria-hidden="true">
+            <span class="rule__power">−6.00</span>
+            <span class="rule__power rule__power--end">+3.00</span>
+            <span class="rule__indicator" id="examIndicator" data-reading="−2.50 D"></span>
+          </div>
+        </div>
+
+        <div class="control" >
+          <div class="control__row">
+            <label class="field__label" for="examRange">Simulate a power</label>
+            <output class="control__readout readout" id="examOut" for="examRange">−2.50 D</output>
+          </div>
+          <input type="range" id="examRange" min="-6" max="3" step="0.25" value="-2.5" />
+        </div>
+
+        <p class="exam__disclaimer">A playful illustration, not a medical test. Only a proper eye examination can measure your power.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="archive" aria-labelledby="archive-h">
+  <div class="sheet">
+    
+    <div class="col-text section__head" >
+      
+      <p class="eyebrow reveal">The Optical Planet edit</p>
+      <h2 id="archive-h" class="reveal" style="--i:1">Objects of<br><em>expression.</em></h2>
+      <p class="section__intro reveal" style="--i:2">Explore our eyewear photographs, frame catalogues and lens guides. Select any image for a closer look.</p>
+      <p class="section__intro reveal" style="--i:3"><small>Photographs are for browsing. Confirm current stock, brand details and lens options in store.</small></p>
+    </div>
+
+    <div class="archive__toolbar">
+      <div class="archive__filters" role="group" aria-label="Filter photos by category">
+          <button type="button" class="archive__filter" data-filter="all" aria-pressed="true">All photos</button>
+          <button type="button" class="archive__filter" data-filter="Sunglasses" aria-pressed="false">Sunglasses</button>
+          <button type="button" class="archive__filter" data-filter="Eyeglasses" aria-pressed="false">Eyeglasses</button>
+          <button type="button" class="archive__filter" data-filter="Lens information" aria-pressed="false">Lens information</button>
+          <button type="button" class="archive__filter" data-filter="Frame catalogues" aria-pressed="false">Frame catalogues</button>
+          <button type="button" class="archive__filter" data-filter="Studio collection" aria-pressed="false">Studio collection</button>
+          <button type="button" class="archive__filter" data-filter="Frame styles" aria-pressed="false">Frame styles</button>
+          <button type="button" class="archive__filter" data-filter="Our identity" aria-pressed="false">Our identity</button>
+      </div>
+      <p class="archive__count" role="status" aria-live="polite" aria-live="polite" id="archiveCount">39 photos</p>
+    </div>
+
+    <div class="archive__grid gallery-preview" id="archiveGrid">
+        <article class="archive__item is-lead" data-category="Sunglasses">
+          <a class="archive__open" href="images/editorial/sunglasses-still-life.jpg" data-plate data-title="Warm light, sharp lines"
+             aria-label="View Warm light, sharp lines full size">
+            <figure class="plate plate--photo reveal" style="--i:1">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/editorial/sunglasses-still-life.jpg" alt="Brown oversized sunglasses photographed on a pale studio background" width="5184" height="3456" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Warm light, sharp lines</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item is-lead" data-category="Sunglasses">
+          <a class="archive__open" href="images/editorial/portrait-optical.jpg" data-plate data-title="The personal fit"
+             aria-label="View The personal fit full size">
+            <figure class="plate plate--photo reveal" style="--i:2">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/editorial/portrait-optical.jpg" alt="Portrait of a woman wearing eyeglasses in a softly lit optical setting" width="2537" height="3800" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">The personal fit</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Eyeglasses">
+          <a class="archive__open" href="images/editorial/eyewear-set.jpg" data-plate data-title="The optical edit"
+             aria-label="View The optical edit full size">
+            <figure class="plate plate--photo reveal" style="--i:3">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/editorial/eyewear-set.jpg" alt="An arranged set of contemporary optical frames on white" width="7209" height="4811" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Eyeglasses</span>
+                <span class="plate__caption-title">The optical edit</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/editorial/optical-refraction.jpg" data-plate data-title="Light, bent beautifully"
+             aria-label="View Light, bent beautifully full size">
+            <figure class="plate plate--photo reveal" style="--i:4">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/editorial/optical-refraction.jpg" alt="Eyeglasses on a dark surface catching vivid red and magenta light trails" width="6416" height="4277" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Light, bent beautifully</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-6.webp" data-plate data-title="Ready for the everyday"
+             aria-label="View Ready for the everyday full size">
+            <figure class="plate plate--photo reveal" style="--i:5">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-6.webp" alt="Open tan Ray-Ban case showing the green charging indicator" width="1530" height="1530" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Ready for the everyday</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Eyeglasses">
+          <a class="archive__open" href="images/optimised/photo-7.webp" data-plate data-title="A closer look at the details"
+             aria-label="View A closer look at the details full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-7.webp" alt="Rimless glasses, cleaning cloth and an Optical Planet case" width="1280" height="1280" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Eyeglasses</span>
+                <span class="plate__caption-title">A closer look at the details</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-8.webp" data-plate data-title="A classic, complete"
+             aria-label="View A classic, complete full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-8.webp" alt="Ray-Ban Meta Wayfarer packaging beside the tan sunglasses case" width="1530" height="1530" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">A classic, complete</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-9.webp" data-plate data-title="Bold double bridge"
+             aria-label="View Bold double bridge full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-9.webp" alt="Tom Ford black double-bridge aviator sunglasses with their presentation box" width="1537" height="1023" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Bold double bridge</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-10.webp" data-plate data-title="Clean lines. Strong presence."
+             aria-label="View Clean lines. Strong presence. full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-10.webp" alt="Montblanc matte-black square sunglasses on a white surface" width="1122" height="1402" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Clean lines. Strong presence.</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-11.webp" data-plate data-title="A little colour, a lot of character"
+             aria-label="View A little colour, a lot of character full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-11.webp" alt="Montblanc sunglasses with a blue-to-amber gradient lens" width="1122" height="1402" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">A little colour, a lot of character</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-12.webp" data-plate data-title="Oversized, understated"
+             aria-label="View Oversized, understated full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-12.webp" alt="Marc Jacobs oversized black square sunglasses" width="1316" height="1195" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Oversized, understated</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Eyeglasses">
+          <a class="archive__open" href="images/optimised/photo-13.webp" data-plate data-title="See the fit up close"
+             aria-label="View See the fit up close full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-13.webp" alt="A hand holding a chunky transparent-grey square frame" width="960" height="1280" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Eyeglasses</span>
+                <span class="plate__caption-title">See the fit up close</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-14.webp" data-plate data-title="From another angle"
+             aria-label="View From another angle full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-14.webp" alt="Rimless Ray-Ban sunglasses with dark rectangular lenses" width="900" height="1600" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">From another angle</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Sunglasses">
+          <a class="archive__open" href="images/optimised/photo-15.webp" data-plate data-title="Sealed and waiting"
+             aria-label="View Sealed and waiting full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-15.webp" alt="Ray-Ban x AWGE collaboration glasses still sealed in their wrapping" width="900" height="1600" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Sunglasses</span>
+                <span class="plate__caption-title">Sealed and waiting</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Lens information">
+          <a class="archive__open" href="images/optimised/photo-16.webp" data-plate data-title="Aqua Blue Coat"
+             aria-label="View Aqua Blue Coat full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-16.webp" alt="Roximo Zero Reflection blue-cut Aqua Blue Coat lens information sheet" width="1600" height="1598" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Lens information</span>
+                <span class="plate__caption-title">Aqua Blue Coat</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Lens information">
+          <a class="archive__open" href="images/optimised/photo-17.webp" data-plate data-title="Pro Dual Coat"
+             aria-label="View Pro Dual Coat full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-17.webp" alt="O2 Lenses Pro Dual Coat anti-reflection lens information sheet" width="1600" height="1552" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Lens information</span>
+                <span class="plate__caption-title">Pro Dual Coat</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Lens information">
+          <a class="archive__open" href="images/optimised/photo-18.webp" data-plate data-title="Roximo lens guide"
+             aria-label="View Roximo lens guide full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-18.webp" alt="Roximo lens guide showing coating options and available indices" width="904" height="1279" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Lens information</span>
+                <span class="plate__caption-title">Roximo lens guide</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Lens information">
+          <a class="archive__open" href="images/optimised/photo-19.webp" data-plate data-title="Honey Hive lens"
+             aria-label="View Honey Hive lens full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-19.webp" alt="O2 Lenses Pro Dual Coat Honey Hive Lens information sheet" width="1152" height="1440" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Lens information</span>
+                <span class="plate__caption-title">Honey Hive lens</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-20.webp" data-plate data-title="Metal frame edit"
+             aria-label="View Metal frame edit full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-20.webp" alt="Wholesale catalogue sheet showing seven metal prescription frames" width="1280" height="1043" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Metal frame edit</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-21.webp" data-plate data-title="Specimen 9519"
+             aria-label="View Specimen 9519 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-21.webp" alt="Supplier colourway sheet for TR90 model 9519 in 51-16-142" width="583" height="1157" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9519</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-22.webp" data-plate data-title="Specimen 9522"
+             aria-label="View Specimen 9522 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-22.webp" alt="Supplier colourway sheet for TR90 model 9522 in 51-14-140" width="636" height="1090" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9522</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-23.webp" data-plate data-title="Specimen 9526"
+             aria-label="View Specimen 9526 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-23.webp" alt="Supplier colourway sheet for TR90 model 9526 in 51-18-142" width="599" height="1111" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9526</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-24.webp" data-plate data-title="Specimen 9532"
+             aria-label="View Specimen 9532 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-24.webp" alt="Supplier colourway sheet for TR90 model 9532 in 50-16-140" width="636" height="1251" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9532</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-25.webp" data-plate data-title="Specimen 9523"
+             aria-label="View Specimen 9523 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-25.webp" alt="Supplier colourway sheet for TR90 model 9523 in 50-15-140" width="603" height="1138" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9523</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-26.webp" data-plate data-title="Specimen 9500"
+             aria-label="View Specimen 9500 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-26.webp" alt="Supplier colourway sheet for TR90 model 9500 in 50-16-140" width="584" height="1274" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9500</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-27.webp" data-plate data-title="Specimen 9502"
+             aria-label="View Specimen 9502 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-27.webp" alt="Supplier colourway sheet for TR90 model 9502 in 51-16-142" width="588" height="1290" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9502</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-28.webp" data-plate data-title="Specimen 9524"
+             aria-label="View Specimen 9524 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-28.webp" alt="Supplier colourway sheet for TR90 model 9524 in 50-15-140" width="636" height="1078" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9524</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame catalogues">
+          <a class="archive__open" href="images/optimised/photo-29.webp" data-plate data-title="Specimen 9503"
+             aria-label="View Specimen 9503 full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-29.webp" alt="Supplier colourway sheet for TR90 model 9503 in 51-16-142" width="588" height="1271" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame catalogues</span>
+                <span class="plate__caption-title">Specimen 9503</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/eyeglasses-black-rectangle.webp" data-plate data-title="Acetate rectangle"
+             aria-label="View Acetate rectangle full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/eyeglasses-black-rectangle.webp" alt="Black rectangular acetate eyeglasses" width="660" height="304" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Acetate rectangle</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/eyeglasses-round-black.webp" data-plate data-title="Round wire"
+             aria-label="View Round wire full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/eyeglasses-round-black.webp" alt="Round black wire eyeglasses" width="871" height="564" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Round wire</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/eyeglasses-titanium-black.webp" data-plate data-title="Black titanium"
+             aria-label="View Black titanium full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/eyeglasses-titanium-black.webp" alt="Black titanium framed eyeglasses" width="960" height="463" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Black titanium</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/eyeglasses-acetate-premium.webp" data-plate data-title="Premium acetate"
+             aria-label="View Premium acetate full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/eyeglasses-acetate-premium.webp" alt="Premium brown acetate frame with a metal hinge" width="850" height="578" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Premium acetate</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/glasses-metal-rectangle.webp" data-plate data-title="Slim metal"
+             aria-label="View Slim metal full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/glasses-metal-rectangle.webp" alt="Slim metal rectangular reading glasses" width="960" height="409" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Slim metal</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/sunglasses-aviator-green.webp" data-plate data-title="Green aviator"
+             aria-label="View Green aviator full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/sunglasses-aviator-green.webp" alt="Aviator sunglasses with green lenses" width="960" height="368" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Green aviator</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/sunglasses-navigator-grey.webp" data-plate data-title="Charcoal navigator"
+             aria-label="View Charcoal navigator full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/sunglasses-navigator-grey.webp" alt="Charcoal grey navigator sunglasses" width="960" height="358" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Charcoal navigator</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/sunglasses-butterfly-brown.webp" data-plate data-title="Butterfly brown"
+             aria-label="View Butterfly brown full size">
+            <figure class="plate plate--small reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/sunglasses-butterfly-brown.webp" alt="Brown butterfly sunglasses with teal temples" width="425" height="216" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Butterfly brown</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/kids-sunglasses-camo.webp" data-plate data-title="Built for playgrounds"
+             aria-label="View Built for playgrounds full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/kids-sunglasses-camo.webp" alt="Children's wraparound sunglasses with a camouflage strap" width="960" height="471" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Built for playgrounds</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Studio collection">
+          <a class="archive__open" href="images/frames/contact-lens-case.webp" data-plate data-title="Left and right"
+             aria-label="View Left and right full size">
+            <figure class="plate plate--specimen reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/frames/contact-lens-case.webp" alt="A pink contact lens case" width="571" height="551" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Studio collection</span>
+                <span class="plate__caption-title">Left and right</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Our identity">
+          <a class="archive__open" href="images/optimised/photo-1.webp" data-plate data-title="The iris mark"
+             aria-label="View The iris mark full size">
+            <figure class="plate plate--photo reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/optimised/photo-1.webp" alt="The Optical Planet logo: a blue and magenta iris mark with the words See Better Live Better" width="1440" height="1440" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Our identity</span>
+                <span class="plate__caption-title">The iris mark</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/frames-colour-row.webp" data-plate data-title="Colour run"
+             aria-label="View Colour run full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/frames-colour-row.webp" alt="A row of eyeglasses in red, green, tortoiseshell and black acetate" width="1000" height="1500" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Colour run</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/frames-trio.webp" data-plate data-title="Metal trio"
+             aria-label="View Metal trio full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/frames-trio.webp" alt="Three pairs of eyeglasses in metal, rose gold and gunmetal, laid in a column" width="1000" height="1337" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Metal trio</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/frame-black-acetate.webp" data-plate data-title="Acetate, close"
+             aria-label="View Acetate, close full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/frame-black-acetate.webp" alt="A single pair of black acetate eyeglasses photographed from above" width="1000" height="1498" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Acetate, close</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/frame-metal-grey.webp" data-plate data-title="Slim metal"
+             aria-label="View Slim metal full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/frame-metal-grey.webp" alt="A slim black metal eyeglasses frame on a grey background" width="1000" height="1334" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Slim metal</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/sunglasses-red-tortoise.webp" data-plate data-title="Daylight pair"
+             aria-label="View Daylight pair full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/sunglasses-red-tortoise.webp" alt="Red and tortoiseshell sunglasses standing in slatted daylight" width="1000" height="1500" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Daylight pair</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/sunglasses-black-rect.webp" data-plate data-title="Black rectangle"
+             aria-label="View Black rectangle full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/sunglasses-black-rect.webp" alt="Black rectangular sunglasses on a folded grey background" width="1000" height="1334" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Black rectangle</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="archive__item" data-category="Frame styles">
+          <a class="archive__open" href="images/stock/frame-round-tortoise.webp" data-plate data-title="Round tortoiseshell"
+             aria-label="View Round tortoiseshell full size">
+            <figure class="plate reveal" style="--i:6">
+              <span class="plate__crop" aria-hidden="true"></span>
+              <span class="plate__folio" aria-hidden="true"></span>
+              <span class="plate__media">
+                <img src="images/stock/frame-round-tortoise.webp" alt="Round tortoiseshell spectacles on a cream background" width="1000" height="666" loading="lazy" decoding="async" />
+              </span>
+              <figcaption class="plate__caption">
+                <span class="plate__caption-kind">Frame styles</span>
+                <span class="plate__caption-title">Round tortoiseshell</span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+    </div>
+  </div>
+<div class="gallery-more"><button class="btn btn--ghost" id="galleryMore" type="button" aria-expanded="false" aria-controls="archiveGrid">Explore all 44 photos <span aria-hidden="true">↓</span></button></div></section>
+<section class="section" id="marginalia" aria-labelledby="faq-h">
+  <div class="sheet">
+    
+    <div class="marginalia__head section__head" >
+      
+      <p class="eyebrow reveal">Before you visit</p>
+      <h2 id="faq-h" class="reveal" style="--i:1">A few things<br><em>worth knowing.</em></h2>
+      <p class="section__intro reveal" style="--i:2">Practical advice on fitting, contact lenses and your next eye test.</p>
+    </div>
+
+    <div class="marginalia__list"><details class="disclosure"><summary class="disclosure__summary">How should children’s frames fit?</summary><p class="disclosure__body">Frames should sit comfortably without slipping or pinching. Ask for help checking bridge fit, temple length and suitable materials; bring your child’s current prescription if available.</p></details><details class="disclosure"><summary class="disclosure__summary">How do I choose contact lenses?</summary><p class="disclosure__body">Contact lenses need a suitable prescription and fitting advice. Ask about wearing schedules, hygiene and care before choosing daily, monthly or coloured options.</p></details>
+      <details class="disclosure"><summary class="disclosure__summary">What should I bring for an eye test?</summary><p class="disclosure__body">Bring your current glasses and any recent prescription. If you wear contact lenses, ask the shop whether you should remove them before your appointment.</p></details>
+      <details class="disclosure"><summary class="disclosure__summary">How long does an eye test take?</summary><p class="disclosure__body">Ask in store how much time to allow for your test, prescription discussion and frame fitting. Timing depends on your needs.</p></details>
+      <details class="disclosure"><summary class="disclosure__summary">Do you offer ZEISS and Crizal?</summary><p class="disclosure__body">Yes. ZEISS prescription lenses and Crizal coatings by Essilor are available at Optical Planet. ZEISS offers prescription lens designs, while Crizal is a range of lens coatings. We’ll confirm the exact lens, coating, compatibility and price in store.</p></details>
+      <details class="disclosure"><summary class="disclosure__summary">Can I choose frames before deciding on lenses?</summary><p class="disclosure__body">Yes. Start with a comfortable fit and a style you like, then discuss lens options for your prescription and daily routine.</p></details>
+      <details class="disclosure"><summary class="disclosure__summary">Can I book an appointment online?</summary><p class="disclosure__body">Message us on WhatsApp to enquire about an eye test and available timings. Your appointment is confirmed only when the shop replies and agrees a time.</p></details>
+    </div>
+  </div>
+</section><div class="visit-contact-actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=4-gh-1%20Madhuban%20Main%20Road%2C%20Shri%20Vifur%20Kripa%2C%201st%20Khari%20Ki%20Dhani%2C%20Sector%20C%2C%20Basni%201st%20Phase%2C%20Jodhpur%2C%20Rajasthan%20342005%2C%20India" target="_blank" rel="noopener">Get directions ↗</a><a class="btn btn--ghost" href="https://wa.me/919784329999" target="_blank" rel="noopener">WhatsApp us ↗</a></div><figure class="visit__map">
+        <iframe src="https://www.google.com/maps?q=4-gh-1%20Madhuban%20Main%20Road%2C%20Shri%20Vifur%20Kripa%2C%201st%20Khari%20Ki%20Dhani%2C%20Sector%20C%2C%20Basni%201st%20Phase%2C%20Jodhpur%2C%20Rajasthan%2C%20342005&amp;output=embed" title="Map showing Optical Planet on Madhuban Main Road, Basni 1st Phase, Jodhpur, Rajasthan" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <figcaption>
+          <span>Madhuban Main Road, Basni 1st Phase, Jodhpur, Rajasthan. Ask in store or on WhatsApp if you need a landmark.</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=4-gh-1%20Madhuban%20Main%20Road%2C%20Shri%20Vifur%20Kripa%2C%201st%20Khari%20Ki%20Dhani%2C%20Sector%20C%2C%20Basni%201st%20Phase%2C%20Jodhpur%2C%20Rajasthan%2C%20342005" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure><div id="request"><a class="btn" href="https://wa.me/919784329999?text=Hello%20Optical%20Planet%2C%20I%20would%20like%20to%20enquire%20about%20an%20eye%20test." target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></div></main><dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar">
+    <p class="lightbox__title" id="lightboxTitle"></p>
+    <button class="lightbox__close" type="button" id="lightboxClose">Close</button>
+  </div>
+  <div class="lightbox__figure">
+    <button class="lightbox__nav" type="button" id="lightboxPrev" aria-label="Previous image">←</button>
+    <img class="lightbox__img" id="lightboxImg" alt="">
+    <button class="lightbox__nav" type="button" id="lightboxNext" aria-label="Next image">→</button>
+  </div>
+  <p class="lightbox__foot"><span id="lightboxKind"></span><span class="readout" id="lightboxPos" aria-live="polite"></span></p>
+</dialog></body></html>
