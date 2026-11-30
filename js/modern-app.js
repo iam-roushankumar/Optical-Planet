@@ -84,7 +84,7 @@
     bar.addEventListener('focusout', function (event) {
       if (bar.classList.contains('is-open') && event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false);
     });
-    window.matchMedia('(min-width:1041px)').addEventListener('change', function (event) {
+    window.matchMedia('(min-width:1181px)').addEventListener('change', function (event) {
       if (event.matches) setMenu(false);
     });
 

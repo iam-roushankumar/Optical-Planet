@@ -11,7 +11,8 @@
   const clear = $('clear-source');
   const mark = $('place-eyes');
   const status = $('try-status');
-  const idle = 'Choose a camera or photo to start your preview.';
+  const sample = document.querySelector('.try-sample');
+  const freeze = $('freeze-view');
   let source, stream, video, eyes, marking, frame, detector;
   let cameraPending = false;
   let session = 0, frameRequest = 0, animation, detectionTimer;
@@ -23,7 +24,17 @@
     const option = select.selectedOptions[0];
     const key = option.value;
     $('try-model-link').href = 'frames/' + key + '.html';
-    $('try-colour').textContent = option.dataset.colour;
+    $('try-model-name').textContent = option.text;
+    $('try-colour').textContent = option.dataset.shape + ' · ' + option.dataset.colour;
+    const measurements = $('try-measurements');
+    measurements.hidden = !option.dataset.size;
+    if (option.dataset.size) {
+      const [lens, bridge, temple] = option.dataset.size.split(' ');
+      measurements.textContent = 'Lens ' + lens + ' mm · Bridge ' + bridge + ' mm · Temple ' + temple + ' mm';
+    }
+    const save = document.querySelector('[data-save]');
+    save.dataset.save = key;
+    save.dataset.title = option.text;
     $('sun-front-note').hidden = option.dataset.kind !== 'Sun';
     const url = new URL(location.href);
     url.searchParams.set('frame', key);
@@ -43,10 +54,17 @@
   const requested = new URLSearchParams(location.search).get('frame');
   if ([...select.options].some(option => option.value === requested)) select.value = requested;
   select.addEventListener('change', chooseFrame);
+  for (const step of document.querySelectorAll('.try-step button')) {
+    step.addEventListener('click', () => {
+      select.selectedIndex = (select.selectedIndex + Number(step.dataset.step) + select.length) % select.length;
+      select.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
   chooseFrame();
   if (!ctx) { say('This browser cannot display a fitting preview. You can still view the frame details.'); return; }
   document.querySelector('.try-actions').hidden = false;
   document.querySelector('.try-controls').hidden = false;
+  document.querySelector('.try-step').hidden = false;
 
   function stop() {
     ++session;
@@ -56,16 +74,17 @@
     if (video) { video.pause(); video.srcObject = null; }
     stream = video = source = eyes = marking = null;
     canvas.width = canvas.height = 1;
-    canvas.hidden = clear.hidden = mark.hidden = $('adjust-fit').hidden = true;
+    canvas.hidden = clear.hidden = mark.hidden = freeze.hidden = $('adjust-fit').hidden = true;
     canvas.classList.remove('is-marking');
     canvas.removeAttribute('tabindex');
-    preview.hidden = false;
+    sample.hidden = false;
+    $('try-mode').textContent = 'Sample portrait';
     cameraPending = false;
     camera.textContent = 'Use camera';
     size.value = '100';
     $('try-scale').textContent = '100%';
     file.value = '';
-    say(idle);
+    say('');
   }
   clear.addEventListener('click', stop);
   window.addEventListener('pagehide', stop);
@@ -118,7 +137,9 @@
     canvas.height = Math.max(1, Math.round(height*ratio));
     canvas.hidden = mark.hidden = false;
     clear.hidden = Boolean(video);
-    preview.hidden = true;
+    freeze.hidden = !video;
+    $('try-mode').textContent = video ? 'Live camera' : 'Your photo';
+    sample.hidden = true;
     paint();
   }
   function renderVideo() {
@@ -162,8 +183,9 @@
       async function detect() {
         if (!current()) return;
         const ratio = Math.min(1, 480 / Math.max(canvas.width,canvas.height));
-        input.width = Math.max(1, Math.round(canvas.width*ratio));
-        input.height = Math.max(1, Math.round(canvas.height*ratio));
+        const width = Math.max(1, Math.round(canvas.width*ratio));
+        const height = Math.max(1, Math.round(canvas.height*ratio));
+        if (input.width !== width || input.height !== height) { input.width = width; input.height = height; }
         drawSource(context, input.width, input.height);
         let result = await find(input, 320);
         if (!result && current() && !video) result = await find(input, 224);
@@ -173,7 +195,11 @@
             x: points.reduce((sum,p) => sum+p.x,0)/points.length*canvas.width/input.width,
             y: points.reduce((sum,p) => sum+p.y,0)/points.length*canvas.height/input.height
           });
-          eyes = [center(result.landmarks.getLeftEye()), center(result.landmarks.getRightEye())].sort((a,b) => a.x-b.x);
+          const found = [center(result.landmarks.getLeftEye()), center(result.landmarks.getRightEye())].sort((a,b) => a.x-b.x);
+          // Steady small movements without dragging the frame behind a larger turn.
+          if (video && eyes && found.every((p,i) => Math.hypot(p.x-eyes[i].x, p.y-eyes[i].y) < canvas.width*.035)) {
+            eyes = found.map((p,i) => ({x:p.x*.65+eyes[i].x*.35, y:p.y*.65+eyes[i].y*.35}));
+          } else eyes = found;
           say(video ? 'Following your eyes. Face the camera for the clearest preview.' : 'Frame aligned. Choose another model to compare.');
         } else {
           eyes = null;
@@ -256,15 +282,35 @@
   });
   size.addEventListener('input', () => { $('try-scale').textContent = size.value+'%'; paint(); });
 
-  mark.addEventListener('click', () => {
-    if (!source) return;
+  function freezeCamera() {
+    const aligned = eyes;
+    const scale = size.value;
     const still = document.createElement('canvas');
     still.width = canvas.width;
     still.height = canvas.height;
     drawSource(still.getContext('2d'), still.width, still.height);
     stop();
     startSource(still, still.width, still.height);
-    marking = {cursor:{x:still.width*.35,y:still.height*.45}};
+    eyes = aligned;
+    size.value = scale;
+    $('try-scale').textContent = scale + '%';
+    $('adjust-fit').hidden = !eyes;
+    paint();
+  }
+  freeze.addEventListener('click', () => {
+    if (!video) return;
+    freezeCamera();
+    if (eyes) say('View frozen. The camera is off. Switch frames to compare.');
+    else align(session);
+    select.focus({preventScroll:true});
+  });
+  mark.addEventListener('click', () => {
+    if (!source) return;
+    if (video) freezeCamera();
+    ++session;
+    eyes = null;
+    $('adjust-fit').hidden = true;
+    marking = {cursor:{x:canvas.width*.35,y:canvas.height*.45}};
     canvas.classList.add('is-marking');
     canvas.tabIndex = 0;
     canvas.focus();

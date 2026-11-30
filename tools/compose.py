@@ -9,7 +9,7 @@ from PIL import Image
 from showroom import render_shop
 from customer_care import EYE_CARE_PHOTOS, clock_label
 from shapes import shape_guide
-from seo import page_head, shop_entity, write_sitemap
+from seo import shop_entity, write_sitemap
 
 here = Path(__file__).resolve().parent
 site = here.parent
@@ -154,15 +154,11 @@ footer = Template((content/'footer.html').read_text(encoding='utf-8')).substitut
     directions=directions, phone=escape(business['telephone']),
     phone_label=re.sub(r'^(\+91)(\d{5})(\d{5})$', r'\1 \2 \3', business['telephone']),
     email=escape(business['email']), socials=socials, year=date.today().year)
-pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,footer,element('//dialog'),image_dimensions,business,directions)
 
 credits = html.fromstring((content/'credits.html').read_text(encoding='utf-8'))
 lists = [html.tostring(x,encoding='unicode') for x in credits.xpath('//main//ul')]
-credit_head = intro[:intro.index('<header')].replace('<!-- page metadata -->', page_head(
-    site, 'credits.html', 'Eyewear Photography Credits | Optical Planet',
-    'Find the photographers, original images and licences for the frame carousel, fitting guide and editorial photography at Optical Planet.', business))
-lead = '<header class="masthead"><div class="masthead__inner"><a class="masthead__wordmark" href="index.html">'+brand+'</a><a class="text-link" href="index.html">Return to the studio ↗</a></div></header>'
 editorial = [
+ ('Italo Melo','Virtual try-on sample portrait','https://www.pexels.com/photo/man-wearing-blue-crew-neck-t-shirt-2379005/'),
  ('Nataliya Vaitkevich','Soft contact lens on a fingertip','https://www.pexels.com/photo/5843354/'),
  ('Fitnoz Eyewear','Rose square sunglasses','https://www.pexels.com/photo/40474278/'),
  ('Alax Matias','Fitting portrait','https://www.pexels.com/photo/17042257/'),
@@ -173,7 +169,7 @@ editorial = [
 lab_sources = [('Lake','1470770841072-f978cf4d019e'),('City street','1519501025264-65ba15a82390'),('Laptop','1496181133206-80ce9b88a853')]
 editorial.extend((author, alt, f'https://www.pexels.com/photo/{photo_id}/')
                  for alt, author, photo_id in EYE_CARE_PHOTOS.values())
-credit_body = '<main id="main" class="credit-page section"><div class="sheet"><p class="eyebrow">Optical Planet</p><h1>Photo <em>credits.</em></h1><h2>Studio frame photographs</h2><p>'+credits.xpath('//main//p[contains(normalize-space(.), "Wikimedia Commons")]')[0].text_content().strip()+'</p>'+lists[0]
+credit_body = '<div class="credit-page section"><div class="sheet"><p class="eyebrow">Optical Planet</p><h1>Photo <em>credits.</em></h1><h2>Studio frame photographs</h2><p>'+credits.xpath('//main//p[contains(normalize-space(.), "Wikimedia Commons")]')[0].text_content().strip()+'</p>'+lists[0]
 credit_body += '<h2>Frame photography</h2><p>Stock photographs illustrate frame shapes and materials. Shop photographs and catalogue sheets are supplied by Optical Planet.</p>'+lists[1]
 credit_body += '''<h2>Featured sunglasses</h2><p>The carousel photographs have been cropped and their backgrounds removed. Each edited photograph uses the licence listed alongside its source.</p><ul>
 <li>Ray-Ban Original Wayfarer by Jaschke. <a href="https://commons.wikimedia.org/wiki/File:Ray_Ban_Original_Wayfarer.jpg">Original photograph</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
@@ -183,6 +179,6 @@ credit_body += '''<h2>Featured sunglasses</h2><p>The carousel photographs have b
 <li>Oval spectacles by Auckland Museum. Photograph cropped and background tones adjusted. <a href="https://commons.wikimedia.org/wiki/File:Spectacles_(AM_67862-3).jpg">Original photograph</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
 <li>Round sunglasses by Archifashiondesign. <a href="https://www.pexels.com/photo/10220086/">Pexels photograph</a></li>
 <li>Frames by Fitnoz Eyewear on Pexels. <a href="https://www.pexels.com/photo/40474262/">Rectangular</a> · <a href="https://www.pexels.com/photo/40474285/">Square</a> · <a href="https://www.pexels.com/photo/40474275/">Cat-eye</a></li></ul>'''
-credit_body += '<h2>Editorial photography</h2><ul>'+''.join('<li>'+title+' · '+author+' · <a href="'+url+'">Pexels</a></li>' for author,title,url in editorial)+'</ul><h2>Lens lab photography</h2><ul>'+''.join('<li>'+title+' · <a href="https://images.unsplash.com/photo-'+photo+'">Original image</a> · <a href="https://unsplash.com/license">Unsplash licence</a></li>' for title,photo in lab_sources)+'</ul></div></main>'
-(site/'credits.html').write_text((credit_head+lead+credit_body+footer+'</body></html>').replace('href="index.html', 'href="./'),encoding='utf-8')
-write_sitemap(site, [*pages, 'credits.html'])
+credit_body += '<h2>Editorial photography</h2><ul>'+''.join('<li>'+title+' · '+author+' · <a href="'+url+'">Pexels</a></li>' for author,title,url in editorial)+'</ul><h2>Lens lab photography</h2><ul>'+''.join('<li>'+title+' · <a href="https://images.unsplash.com/photo-'+photo+'">Original image</a> · <a href="https://unsplash.com/license">Unsplash licence</a></li>' for title,photo in lab_sources)+'</ul></div></div>'
+pages = render_shop(site,site,intro,finder,lab,brands,exam,archive,faq,visit,footer,element('//dialog'),image_dimensions,business,directions,credit_body)
+write_sitemap(site, pages)

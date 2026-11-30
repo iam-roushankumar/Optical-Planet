@@ -3,25 +3,38 @@
   <div class="try-layout">
     <header class="try-intro">
       <h1 id="try-title">Virtual <em>try-on.</em></h1>
-      <p>Look straight ahead or choose a front-facing photo. The fitting room lines up the frame with your eyes.</p>
+      <p>Compare frames on the sample portrait, then see your favourites on your own face.</p>
       <div class="try-actions" hidden>
         <button type="button" id="use-camera" class="shop-button filled">Use camera</button>
+        <button type="button" class="shop-button" id="freeze-view" hidden>Freeze view</button>
         <button type="button" id="use-photo" class="shop-button">Choose photo</button>
         <input type="file" id="face-photo" accept="image/*" hidden>
       </div>
       <p class="try-privacy">Your camera and photos stay on this device.</p>
+      <p id="try-status" role="status"></p>
       <noscript><p>Enable JavaScript to use the fitting room, or <a href="catalogue.html">browse the frames</a>.</p></noscript>
     </header>
-    <div class="try-preview">
+    <figure class="try-preview">
       <div class="try-stage">
-        <img id="sample-frame" src="images/try-on/tr90-9519.webp" alt="TR90 9519 front view">
+        <div class="try-sample portrait-example">
+          <img class="try-portrait" src="images/studio/try-on-portrait.webp" width="960" height="806" fetchpriority="high" alt="Sample portrait for comparing frame styles">
+          <img class="sample-overlay" id="sample-frame" src="images/try-on/tr90-9519.webp" alt="TR90 9519 front view">
+        </div>
         <canvas id="try-canvas" hidden aria-label="Your virtual frame preview"></canvas>
+        <span class="try-mode" id="try-mode">Sample portrait</span>
       </div>
-      <p id="try-status" role="status">Choose a camera or photo to start your preview.</p>
-    </div>
+      <figcaption class="try-caption">
+        <div aria-live="polite" aria-atomic="true"><span id="try-colour">Ink black</span><a id="try-model-link" href="frames/tr90-9519.html"><strong id="try-model-name">TR90 9519</strong><span aria-hidden="true">↗</span></a></div>
+        <div class="try-step" hidden>
+          <button type="button" data-step="-1" aria-label="Previous try-on frame">←</button>
+          <button type="button" data-step="1" aria-label="Next try-on frame">→</button>
+        </div>
+      </figcaption>
+    </figure>
     <div class="try-controls" hidden>
       <label for="try-frame">Choose a frame</label><select id="try-frame">FRAME_OPTIONS</select>
-      <div class="try-model-info"><span id="try-colour"></span><a id="try-model-link" href="frames/tr90-9519.html">Frame details ↗</a></div>
+      <p id="try-measurements" hidden></p>
+      <div class="model-shortlist" data-model-keys="FRAME_KEYS" hidden>SAVE_BUTTON<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
       <p id="sun-front-note" hidden>Approximate front view reconstructed from the angled catalogue photo.</p>
       <div id="adjust-fit" hidden>
         <label for="try-size">Frame scale <output for="try-size" id="try-scale">100%</output></label>

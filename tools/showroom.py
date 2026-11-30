@@ -1,5 +1,6 @@
 from html import escape
 import re
+from PIL import Image
 from frames import by_key, card, display_order, enquiry, make_photos, model_url, models, photo, save_button
 from catalogue_tools import catalogue_tools
 from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test_page, store_panel, supplies
@@ -7,14 +8,14 @@ from seo import page_head
 from vision import power_preview, with_power_preview
 from try_on import make_overlays
 
-def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, footer, dialog, dimensions, business, directions):
+def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, footer, dialog, dimensions, business, directions, credits):
     make_photos(original,stage)
     make_overlays(stage)
     model_folder = stage/'frames'
     model_folder.mkdir(exist_ok=True)
     header,hero = intro.split('<main id="main">',1)
     header = header.replace('<link rel="stylesheet" href="css/studio.css">','<link rel="stylesheet" href="css/studio.css">\n  <link rel="stylesheet" href="css/shop.css">')
-    primary_nav = '''<a href="catalogue.html">Catalogue</a><a href="guide.html">Fitting guide</a><a href="#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>'''
+    primary_nav = '''<a href="catalogue.html">Catalogue</a><a href="try-on.html">Virtual try-on</a><a href="guide.html">Fitting guide</a><a href="#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>'''
     header = re.sub(r'(<nav class="masthead__nav"[^>]*>).*?(?=<div class="social-links)',lambda m:m[1]+'\n    '+primary_nav+'\n    ',header,flags=re.S)
     quick_visit = store_panel(business, directions)
     pages = []
@@ -31,6 +32,8 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         scripts = '<script src="js/modern-app.js" defer></script>'
         if script:
             scripts += '<script src="js/'+script+'" defer></script>'
+        if script in ('catalogue.js', 'try-on.js'):
+            scripts += '<script src="js/shortlist.js" defer></script>'
         if path=='index.html':
             scripts += '<script src="js/shop.js" defer></script>'
         output = head+'<main id="main">'+body+'</main>'+footer+extra+quick_visit+scripts+'</body></html>'
@@ -43,12 +46,13 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     feature=by_key['montblanc-0254']
     homepage_catalogue=f'''<section class="shop-section" id="catalogue" aria-labelledby="home-frames"><div class="shop-wrap">
     <div class="shop-heading"><div><p class="shop-overline">From the collection</p><h2 id="home-frames">The frame <em>catalogue.</em></h2></div>
-    <div class="collection-actions"><a class="shop-button" href="catalogue.html">Browse all {len(models)} models <span aria-hidden="true">↗</span></a>
-    <a class="text-link" href="try-on.html">Virtual try-on ↗</a></div></div>
+    <a class="shop-button" href="catalogue.html">Browse all {len(models)} models <span aria-hidden="true">↗</span></a></div>
     <nav class="collection-links" aria-label="Shop departments"><a href="catalogue.html#type=Optical">Prescription glasses</a><a href="catalogue.html#type=Sun">Sunglasses</a><a href="#care-counter">Contacts &amp; care supplies</a></nav>
     <div class="shelf-layout"><a class="home-feature" href="{model_url(feature)}"><div class="feature-photo">{photo(feature)}</div>
     <div class="feature-caption"><div><p>Sun frames</p><h3>{feature['title']}</h3></div><span aria-hidden="true">↗</span></div></a>
-    <div class="shelf-list">{''.join(card(by_key[k],True) for k in ['tr90-9519','tr90-9502','tom-ford-0278'])}</div></div></div></section>'''
+    <div class="shelf-list">{''.join(card(by_key[k],True) for k in ['tr90-9519','tr90-9502','tom-ford-0278'])}</div></div>
+    <a class="try-invite" href="try-on.html"><span class="portrait-example"><img src="images/studio/try-on-portrait-320.webp" width="320" height="269" loading="lazy" alt=""><img class="sample-overlay" src="images/try-on/tr90-9519.webp" loading="lazy" alt=""></span>
+      <span><strong>Virtual <em>try-on.</em></strong><span>See the frames on your face with a camera or photo.</span></span><b aria-hidden="true">↗</b></a></div></section>'''
     desk = '''<section class="shop-section shop-desk" id="services" aria-labelledby="desk-title"><div class="shop-wrap desk-layout">
     <figure class="desk-photo"><img src="images/optimised/photo-13.webp" width="960" height="1280" loading="lazy" alt="Transparent optical frame with orange temples held up at the shop counter"><img class="desk-inset" src="images/optimised/photo-7.webp" width="1200" height="1200" loading="lazy" alt="Rimless glasses with an Optical Planet case and lens-care cloth"></figure>
     <div class="desk-copy"><p class="shop-overline">In-store services</p><h2 id="desk-title">At the <em>fitting desk.</em></h2>
@@ -68,12 +72,15 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <details class="home-lenses"><summary>Compare polarised, anti-glare and blue-cut lenses</summary>''' + home_lab + '''</details></div></section>'''
     page('index.html','Optical Shop in Basni, Jodhpur | Optical Planet','Find prescription glasses, sunglasses, contact lenses and eye tests at Optical Planet on Madhuban Main Road, Basni, Jodhpur. Open daily from 10 am to 9 pm.',hero+utility+homepage_catalogue+supplies+simulator+care_entry+desk+visit,script='studio.js')
     page('eye-care.html','Eye Care for Screen Work & Daily Life | Optical Planet','Set up a comfortable screen, try the 20-20-20 break timer and learn how to care for glasses and contact lenses. Find routines for study, driving and outdoor work.',eye_care_page(),'eye-care.html','care.js')
-    page('eye-test.html','Eye Test for Spectacle Power in Basni, Jodhpur | Optical Planet','Plan a spectacle power check on Madhuban Main Road in Basni, Jodhpur. See what to bring and ask the shop on WhatsApp to confirm an eye test time and fee.',eye_test_page(),script='care.js')
-    page('contact-lenses.html','Contact Lenses in Basni, Jodhpur | Optical Planet','Trying contact lenses or replacing a box? Find out what to bring for a fitting and ask the Basni shop about your prescribed lenses, pack size and price.',contact_lens_page())
+    page('eye-test.html','Eye Test for Spectacle Power in Basni, Jodhpur | Optical Planet','Plan a spectacle power check on Madhuban Main Road in Basni, Jodhpur. See what to bring and ask the shop on WhatsApp to confirm an eye test time and fee.',eye_test_page(directions),script='care.js')
+    page('contact-lenses.html','Contact Lenses in Basni, Jodhpur | Optical Planet','Trying contact lenses or replacing a box? Find out what to bring for a fitting and ask the Basni shop about your prescribed lenses, pack size and price.',contact_lens_page(directions))
 
-    crumbs = '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Studio</a><span aria-hidden="true">/</span>'
-    def page_intro(name,title,description):
-        return '<div class="page-intro"><div class="shop-wrap">'+crumbs+'<span>'+name+'</span></nav><h1>'+title+'</h1><p>'+description+'</p></div></div>'
+    crumbs = '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>'
+    def page_intro(name,title,description,photo):
+        with Image.open(stage / 'images/studio' / (photo+'.webp')) as image:
+            width, height = image.size
+        return f'''<div class="page-intro intro-{photo}"><div class="shop-wrap">{crumbs}<span>{name}</span></nav>
+          <h1>{title}</h1><p>{description}</p><div class="intro-photo"><img src="images/studio/{photo}.webp" width="{width}" height="{height}" alt=""></div></div></div>'''
     options = ''.join('<option>'+escape(shape)+'</option>' for shape in sorted({m['shape'] for m in models}))
     filters = '''<div class="category-anchor" id="type=Optical"></div><div class="category-anchor" id="type=Sun"></div>
         <div class="catalogue-filters" hidden><label class="frame-search"><i aria-hidden="true"></i>
@@ -84,16 +91,19 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <label class="shape-filter">Shape <select id="frame-shape"><option value="">All shapes</option>'''+options+'''</select></label>
         <div class="filter-summary"><p id="frame-count" role="status">12 models</p>
         <button type="button" class="reset-filters" hidden>Clear filters</button></div></div>'''
-    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare sizes and save frames to try in Basni, Jodhpur. <span class="catalogue-departments"><a href="try-on.html">Virtual try-on ↗</a><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>')
+    catalogue = page_intro('Catalogue','Frame <em>catalogue.</em>','Compare sizes and save frames to try in Basni, Jodhpur. <span class="catalogue-departments"><a href="try-on.html">Virtual try-on ↗</a><a href="contact-lenses.html">Contact lenses ↗</a><a class="catalogue-care-link" href="index.html#care-counter">Cleaning kits and wipes ↗</a></span>','optical-still')
     active_size = '<div id="size-result" tabindex="-1" hidden><span></span><button type="button">Clear size</button></div>'
     catalogue += '<section class="shop-wrap catalogue-body" aria-label="Frame models">'+catalogue_tools()+active_size+filters+'<div class="catalogue-grid">'+''.join(card(by_key[k]) for k in display_order)+'</div><div id="empty-models" hidden><p>No frames match this combination.</p><button type="button" class="shop-button">Show all frames</button> <a class="text-link" id="missing-frame" href="https://wa.me/919784329999" target="_blank" rel="noopener">Ask the shop about a frame ↗</a></div></section>'
     page('catalogue.html','Spectacle Frames & Sunglasses in Jodhpur | Optical Planet','Browse TR90 spectacle frames and sunglasses, compare frame measurements and save a shortlist. Ask Optical Planet in Basni, Jodhpur which pairs you can try on.',catalogue,'catalogue.html','catalogue.js')
-    frame_options = ''.join(
-        f'<option value="{key}" data-colour="{escape(by_key[key]["colour"], quote=True)}" data-kind="{by_key[key]["kind"]}">{escape(by_key[key]["title"])}</option>'
-        for key in display_order)
+    frame_options = []
+    for key in display_order:
+        model = by_key[key]
+        size = ' '.join(map(str, model.get('size', ())))
+        frame_options.append(f'''<option value="{key}" data-kind="{model['kind']}" data-size="{size}"
+            data-colour="{escape(model['colour'], quote=True)}" data-shape="{escape(model['shape'], quote=True)}">{escape(model['title'])}</option>''')
     fitting_room = (original / 'tools/templates/try-on.html').read_text(encoding='utf-8')
     page('try-on.html', 'Virtual Frame Try-On | Optical Planet', 'Try optical frames and sunglasses on your face using a camera or photo. Compare catalogue models privately on your device.',
-         fitting_room.replace('FRAME_OPTIONS', frame_options), script='try-on.js')
+         fitting_room.replace('FRAME_OPTIONS', ''.join(frame_options)).replace('FRAME_KEYS', ' '.join(display_order)).replace('SAVE_BUTTON', save_button(by_key[display_order[0]])), active='try-on.html', script='try-on.js')
     for m in models:
         optical = m['kind']=='Optical'
         materials = 'TR90' if optical else 'Sun frame'
@@ -114,6 +124,10 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             views = f'''<div class="model-angles" role="group" aria-label="Frame angle">
             <button type="button" aria-pressed="true" data-photo-file="{m['key']}.webp">Front</button>
             <button type="button" aria-pressed="false" data-photo-file="{m['angle_file']}" data-photo-alt="{escape(m['title']+' viewed at a three-quarter angle',quote=True)}" data-width="{m['angle_width']}" data-height="{m['angle_height']}">Angled</button></div>'''
+        others = [by_key[k] for k in display_order if k != m['key'] and by_key[k]['kind'] == m['kind']]
+        if optical:
+            others.sort(key=lambda other: (other['shape'] != m['shape'], sum(abs(a-b) for a,b in zip(other['size'], m['size']))))
+        more_frames = ''.join(card(other, shelf=True) for other in others[:2])
         section = f'''<div class="shop-wrap model-page">{crumbs}<a href="catalogue.html">Catalogue</a><span aria-hidden="true">/</span><span>{m['title']}</span></nav>
         <div class="model-spread"><header class="model-heading">
         <p class="shop-overline">{'Optical frames' if optical else 'Sunglasses'}</p><h1>{m['title']}</h1><p class="model-shape">{m['shape']} · {colours}</p></header>
@@ -126,6 +140,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
         <div class="model-shortlist" data-model-keys="{' '.join(display_order)}" hidden>{save_button(m)}<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
         <p class="model-note">Ask the Basni, Jodhpur shop about colours, availability and fitting. {related}</p>
         {sources}</section></div>
+        <section class="related-models" aria-labelledby="more-models"><h2 id="more-models">More <em>{'optical frames' if optical else 'sunglasses'}.</em></h2><div>{more_frames}</div></section>
         <div class="model-bottom"><a class="text-link" data-back-results href="catalogue.html">← Back to catalogue</a><a class="text-link" href="index.html#where-to-find-us">Visit the store ↗</a></div></div>'''
         kind = 'Spectacle Frame' if optical else 'Sunglasses'
         title = f"{m['title']} {m['shape']} {kind} | Optical Planet"
@@ -141,7 +156,7 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     exam = exam.replace('href="#request"', 'href="eye-test.html"')
     exam = with_power_preview(exam,widget)
     topics=[('fitting-chart','Frame fitting',finder),('lens-lab','Lens comparison',lab),('two-names','ZEISS &amp; Crizal',brands),('examination','Eye tests',exam),('marginalia','Common questions',faq)]
-    guide=page_intro('Fitting guide','The fitting <em>guide.</em>','Choose a topic to explore frame fit, prescription lenses or your next eye test.')
+    guide=page_intro('Fitting guide','The fitting <em>guide.</em>','Choose a topic to explore frame fit, prescription lenses or your next eye test.','fitting-portrait')
     guide += '<div class="shop-wrap guide-layout"><nav class="guide-menu" aria-label="Guide topics">'+''.join(f'<a href="#{key}">{label}<span aria-hidden="true">↗</span></a>' for key,label,_ in topics)+'</nav>'
     guide += '<div class="guide-panels">'+''.join(block.replace('href="#request"','href="index.html#request"') for _,_,block in topics)+'</div></div>'
     page('guide.html','Glasses Fitting & Prescription Lens Guide | Optical Planet','Find a frame shape, check your glasses fit and compare polarised lenses and anti-glare coatings. Explore ZEISS lenses and Crizal coatings at Optical Planet.',guide,'guide.html','shop.js')
@@ -151,7 +166,10 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
             article = article.replace('data-category="Sunglasses"','data-category="Eyeglasses"').replace('>Sunglasses<','>Eyeglasses<')
         return article
     archive = re.sub(r'<article\b.*?</article>',gallery_category,archive,flags=re.S)
-    gallery=page_intro('Gallery','The photo <em>archive.</em>','Browse shop photographs, original supplier sheets and editorial frame studies.')
-    gallery += re.sub(r'<div class="col-text section__head">.*?</div>','',archive,count=1,flags=re.S).replace('aria-labelledby="archive-h"','aria-label="Photo gallery"')
+    gallery=page_intro('Gallery','The photo <em>archive.</em>','Browse shop photographs, supplier sheets and frame studies. Select a photograph for a closer look.','lens-light')
+    archive = re.sub(r'\s*<div class="col-text section__head"\s*>.*?</div>\s*(?=<div class="archive__toolbar">)','\n    ',archive,count=1,flags=re.S)
+    gallery += archive.replace('aria-labelledby="archive-h"','aria-label="Photo gallery"').replace('</section>','<p class="gallery-stock-note">Confirm current stock, brand details and lens options in store.</p></section>')
     page('gallery.html','Eyewear Photo Gallery in Jodhpur | Optical Planet','See Optical Planet shop photographs, sunglasses, optical frames and supplier colour sheets. Browse the photo gallery before your visit to Basni, Jodhpur.',gallery,'gallery.html','shop.js',dialog)
+    page('credits.html', 'Eyewear Photography Credits | Optical Planet',
+         'Find the photographers, original images and licences for the frame carousel, fitting room and editorial photography at Optical Planet.', credits)
     return pages

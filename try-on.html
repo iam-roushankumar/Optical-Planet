@@ -33,7 +33,7 @@
   <a class="masthead__wordmark" href="./" aria-label="Optical Planet home"><i class="orbit-mark" aria-hidden="true"><b></b></i><span>Optical Planet</span></a>
   <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
   <nav class="masthead__nav" id="nav" aria-label="Main navigation">
-    <a href="catalogue.html">Catalogue</a><a href="guide.html">Fitting guide</a><a href="./#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>
+    <a href="catalogue.html">Catalogue</a><a href="try-on.html" aria-current="page">Virtual try-on</a><a href="guide.html">Fitting guide</a><a href="./#vision-simulator">Vision simulator</a><a href="eye-care.html">Eye care</a><a href="gallery.html">Gallery</a>
     <div class="social-links masthead__socials" role="group" aria-label="Social media and contact">
   <a href="https://www.instagram.com/optical__planet/" target="_blank" rel="noopener" aria-label="Optical Planet on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
   <a href="https://www.youtube.com/@opticalplanet" target="_blank" rel="noopener" aria-label="Optical Planet on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M21.6 6.9c-.3-1.2-1.1-2-2.3-2.3C17.4 4.1 12 4.1 12 4.1s-5.4 0-7.3.5C3.5 4.9 2.7 5.7 2.4 6.9 2 8.5 2 12 2 12s0 3.5.4 5.1c.3 1.2 1.1 2 2.3 2.3 1.9.5 7.3.5 7.3.5s5.4 0 7.3-.5c1.2-.3 2-1.1 2.3-2.3.4-1.6.4-5.1.4-5.1s0-3.5-.4-5.1ZM10 15.7V8.3l6 3.7Z"/></svg></a>
@@ -48,25 +48,50 @@
   <div class="try-layout">
     <header class="try-intro">
       <h1 id="try-title">Virtual <em>try-on.</em></h1>
-      <p>Look straight ahead or choose a front-facing photo. The fitting room lines up the frame with your eyes.</p>
+      <p>Compare frames on the sample portrait, then see your favourites on your own face.</p>
       <div class="try-actions" hidden>
         <button type="button" id="use-camera" class="shop-button filled">Use camera</button>
+        <button type="button" class="shop-button" id="freeze-view" hidden>Freeze view</button>
         <button type="button" id="use-photo" class="shop-button">Choose photo</button>
         <input type="file" id="face-photo" accept="image/*" hidden>
       </div>
       <p class="try-privacy">Your camera and photos stay on this device.</p>
+      <p id="try-status" role="status"></p>
       <noscript><p>Enable JavaScript to use the fitting room, or <a href="catalogue.html">browse the frames</a>.</p></noscript>
     </header>
-    <div class="try-preview">
+    <figure class="try-preview">
       <div class="try-stage">
-        <img id="sample-frame" src="images/try-on/tr90-9519.webp" alt="TR90 9519 front view">
+        <div class="try-sample portrait-example">
+          <img class="try-portrait" src="images/studio/try-on-portrait.webp" width="960" height="806" fetchpriority="high" alt="Sample portrait for comparing frame styles">
+          <img class="sample-overlay" id="sample-frame" src="images/try-on/tr90-9519.webp" alt="TR90 9519 front view">
+        </div>
         <canvas id="try-canvas" hidden aria-label="Your virtual frame preview"></canvas>
+        <span class="try-mode" id="try-mode">Sample portrait</span>
       </div>
-      <p id="try-status" role="status">Choose a camera or photo to start your preview.</p>
-    </div>
+      <figcaption class="try-caption">
+        <div aria-live="polite" aria-atomic="true"><span id="try-colour">Ink black</span><a id="try-model-link" href="frames/tr90-9519.html"><strong id="try-model-name">TR90 9519</strong><span aria-hidden="true">↗</span></a></div>
+        <div class="try-step" hidden>
+          <button type="button" data-step="-1" aria-label="Previous try-on frame">←</button>
+          <button type="button" data-step="1" aria-label="Next try-on frame">→</button>
+        </div>
+      </figcaption>
+    </figure>
     <div class="try-controls" hidden>
-      <label for="try-frame">Choose a frame</label><select id="try-frame"><option value="tr90-9519" data-colour="Ink black" data-kind="Optical">TR90 9519</option><option value="montblanc-0254" data-colour="Blue / amber" data-kind="Sun">Montblanc 0254</option><option value="tr90-9502" data-colour="Cherry red" data-kind="Optical">TR90 9502</option><option value="tom-ford-0278" data-colour="Black" data-kind="Sun">Tom Ford 0278</option><option value="tr90-9522" data-colour="Pale green" data-kind="Optical">TR90 9522</option><option value="tr90-9524" data-colour="Ink black" data-kind="Optical">TR90 9524</option><option value="marc-jacobs-300" data-colour="Black gradient" data-kind="Sun">Marc Jacobs 300</option><option value="tr90-9526" data-colour="Warm brown" data-kind="Optical">TR90 9526</option><option value="tr90-9503" data-colour="Charcoal" data-kind="Optical">TR90 9503</option><option value="tr90-9500" data-colour="Amber brown" data-kind="Optical">TR90 9500</option><option value="tr90-9532" data-colour="Chestnut" data-kind="Optical">TR90 9532</option><option value="tr90-9523" data-colour="Warm brown" data-kind="Optical">TR90 9523</option></select>
-      <div class="try-model-info"><span id="try-colour"></span><a id="try-model-link" href="frames/tr90-9519.html">Frame details ↗</a></div>
+      <label for="try-frame">Choose a frame</label><select id="try-frame"><option value="tr90-9519" data-kind="Optical" data-size="51 16 142"
+            data-colour="Ink black" data-shape="Soft square">TR90 9519</option><option value="montblanc-0254" data-kind="Sun" data-size=""
+            data-colour="Blue / amber" data-shape="Square">Montblanc 0254</option><option value="tr90-9502" data-kind="Optical" data-size="51 16 142"
+            data-colour="Cherry red" data-shape="Soft square">TR90 9502</option><option value="tom-ford-0278" data-kind="Sun" data-size=""
+            data-colour="Black" data-shape="Double bridge">Tom Ford 0278</option><option value="tr90-9522" data-kind="Optical" data-size="51 14 140"
+            data-colour="Pale green" data-shape="Soft square">TR90 9522</option><option value="tr90-9524" data-kind="Optical" data-size="50 15 140"
+            data-colour="Ink black" data-shape="Cat-eye">TR90 9524</option><option value="marc-jacobs-300" data-kind="Sun" data-size=""
+            data-colour="Black gradient" data-shape="Oversized square">Marc Jacobs 300</option><option value="tr90-9526" data-kind="Optical" data-size="51 18 142"
+            data-colour="Warm brown" data-shape="Soft square">TR90 9526</option><option value="tr90-9503" data-kind="Optical" data-size="51 16 142"
+            data-colour="Charcoal" data-shape="Soft square">TR90 9503</option><option value="tr90-9500" data-kind="Optical" data-size="50 16 140"
+            data-colour="Amber brown" data-shape="Soft square">TR90 9500</option><option value="tr90-9532" data-kind="Optical" data-size="50 16 140"
+            data-colour="Chestnut" data-shape="Soft square">TR90 9532</option><option value="tr90-9523" data-kind="Optical" data-size="50 15 140"
+            data-colour="Warm brown" data-shape="Soft square">TR90 9523</option></select>
+      <p id="try-measurements" hidden></p>
+      <div class="model-shortlist" data-model-keys="tr90-9519 montblanc-0254 tr90-9502 tom-ford-0278 tr90-9522 tr90-9524 marc-jacobs-300 tr90-9526 tr90-9503 tr90-9500 tr90-9532 tr90-9523" hidden><button type="button" class="save-frame shop-button" data-save="tr90-9519" data-title="TR90 9519" aria-pressed="false" aria-label="Save TR90 9519 to shortlist" title="Save TR90 9519 to shortlist" hidden><i class="bookmark" aria-hidden="true"></i><span>Save frame</span></button><a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
       <p id="sun-front-note" hidden>Approximate front view reconstructed from the angled catalogue photo.</p>
       <div id="adjust-fit" hidden>
         <label for="try-size">Frame scale <output for="try-size" id="try-scale">100%</output></label>
@@ -107,6 +132,7 @@
       </nav>
       <nav aria-labelledby="footer-guides"><h3 id="footer-guides">Guides &amp; tools</h3>
         <ul><li><a href="guide.html#fitting-chart">Find your frame shape</a></li>
+          <li><a href="try-on.html">Virtual try-on</a></li>
           <li><a href="guide.html#lens-lab">Compare lenses</a></li>
           <li><a href="./#vision-simulator">Vision simulator</a></li>
           <li><a href="eye-care.html">Everyday eye care</a></li>
@@ -142,4 +168,4 @@
         <div class="visit-panel-links"><a href="https://wa.me/919784329999" target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a>
         <a href="eye-test.html">Plan an eye test <span aria-hidden="true">→</span></a>
         <a href="./#store-map">See the shop on the map <span aria-hidden="true">→</span></a></div>
-      </div></dialog></template><script src="js/modern-app.js" defer></script><script src="js/try-on.js" defer></script></body></html>
+      </div></dialog></template><script src="js/modern-app.js" defer></script><script src="js/try-on.js" defer></script><script src="js/shortlist.js" defer></script></body></html>

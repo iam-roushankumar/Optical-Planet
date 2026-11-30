@@ -111,10 +111,10 @@ def care_photo(key):
       alt="{escape(alt, quote=True)}" loading="lazy" decoding="async">'''
 
 
-def contact_lens_page():
+def contact_lens_page(directions):
     first = shop_link('Ask about a first fitting', 'I’m new to contact lenses. Could you tell me how to arrange a fitting and what to bring?')
     refill = shop_link('Check a replacement box', 'I already wear contact lenses. Could you confirm whether you carry my prescribed lenses, the pack size and the price?')
-    return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Studio</a><span aria-hidden="true">/</span><span>Contact lenses</span></nav>
+    return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span>Contact lenses</span></nav>
       <div class="test-layout"><div class="test-intro"><p class="shop-overline">Basni, Jodhpur</p>
         <h1>Contact <em>lenses.</em></h1><p>Getting your first pair or down to your last box? Ask Optical Planet about fitting or check a specific lens before you visit Madhuban Main Road.</p>
         <div class="contact-portrait">{contact_lens_photo('(max-width: 760px) 92vw, (max-width: 1536px) 45vw, 690px', 'eager')}</div></div>
@@ -126,7 +126,7 @@ def contact_lens_page():
         <p>Daily disposables are worn once. Reusable lenses need cleaning, disinfection and replacement on the schedule set for that lens. Discuss which routine fits your day with your eye care professional.</p>
         <a class="care-source" href="https://www.cdc.gov/contact-lenses/about/about-contact-lens-types.html">CDC guide to contact lens types ↗</a><br>
         <a class="counter-link" href="eye-care.html#contact-care">How to care for contact lenses <span aria-hidden="true">↗</span></a></div></div>
-      <div class="test-location"><strong>Visit Optical Planet</strong><p>Basni 1st Phase, Jodhpur · Daily, 10 am–9 pm</p><a class="counter-link" href="./#where-to-find-us">Map &amp; directions <span aria-hidden="true">↗</span></a></div></div>'''
+      <div class="test-location"><strong>Visit Optical Planet</strong><p>Basni 1st Phase, Jodhpur · Daily, 10 am–9 pm</p><a class="counter-link" href="{directions}" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a></div></div>'''
 
 ROUTINES = [
     ('screen-work', 'Screen work', 'For developers & desk workers', 'Set up your screen.', [
@@ -237,7 +237,7 @@ def daily_habits():
 
 def eye_care_page():
     return '''<div class="care-hero"><div class="shop-wrap care-spread"><div class="care-hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Studio</a><span aria-hidden="true">/</span><span>Eye care</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Eye care</span></nav>
       <h1>Everyday <em>eye care.</em></h1><p>Small changes for the way you work, read and spend time outdoors. Find a routine that fits your day.</p>
       <div class="care-hero-actions"><a class="shop-button filled" href="#routines">Find my routine <span aria-hidden="true">↓</span></a>
       <a class="counter-link" href="#eyewear-care">Eyewear care <span aria-hidden="true">↓</span></a>
@@ -248,9 +248,9 @@ def eye_care_page():
       <div class="care-foot"><div class="shop-wrap"><p>Need to check your spectacle power?</p><a class="shop-button filled" href="eye-test.html">Plan an eye test <span aria-hidden="true">↗</span></a></div></div>'''
 
 
-def eye_test_page():
+def eye_test_page(directions):
     enquiry = whatsapp('when could I visit for a spectacle power check in Basni? Please confirm a time and the fee.')
-    return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Studio</a><span aria-hidden="true">/</span><span>Eye tests</span></nav>
+    return f'''<div class="shop-wrap test-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Eye tests</span></nav>
       <div class="test-layout"><div class="test-intro"><p class="shop-overline">In-store eye testing</p><h1>Check your <em>spectacle power.</em></h1>
         <p>Road signs getting fuzzy? Holding your phone further away? Ask the Basni shop for a time to check your glasses prescription.</p></div>
       <section class="visit-planner" aria-labelledby="planner-heading"><p class="shop-overline">Basni, Jodhpur</p><h2 id="planner-heading">Plan your visit.</h2><p>Open daily, 10 am–9 pm. Choose what works for you and ask the shop to confirm the time and fee.</p>
@@ -264,4 +264,4 @@ def eye_test_page():
         <div class="phone-alternative">Prefer to call? <a href="tel:+919784329999">+91 97843 29999</a></div>
       </section><div class="test-bring"><h2>Bring along</h2><ul><li>Your current glasses and any previous prescription.</li><li>The distance you usually sit from your screen, if desk work feels uncomfortable.</li></ul>
         <a class="counter-link" href="guide.html#examination">See how the test works <span aria-hidden="true">↗</span></a></div></div>
-      <div class="test-location"><strong>Optical Planet</strong><p>4-gh-1 Madhuban Main Road, Basni 1st Phase, Jodhpur</p><a class="counter-link" href="index.html#where-to-find-us">Map &amp; directions <span aria-hidden="true">↗</span></a></div></div>'''
+      <div class="test-location"><strong>Optical Planet</strong><p>4-gh-1 Madhuban Main Road, Basni 1st Phase, Jodhpur</p><a class="counter-link" href="{directions}" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a></div></div>'''
