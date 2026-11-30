@@ -129,6 +129,10 @@ visit = '''<section class="section visit" id="where-to-find-us" aria-labelledby=
  <div id="request"><p class="eyebrow">Visit Optical Planet</p><h2 id="visit-h">See you in<br><em>Jodhpur.</em></h2>
  <div class="visit-cta"><a class="cover__cta" href="WHATSAPP" target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">↗</span></a><a class="text-link" href="DIRECTIONS" target="_blank" rel="noopener">Get directions ↗</a></div></div>
  <div class="visit-info"><div><h3>Find us</h3><address>4-gh-1 Madhuban Main Road, Shri Vifur Kripa,<br>1st Khari Ki Dhani, Sector C, Basni 1st Phase,<br>Jodhpur, Rajasthan 342005</address></div><div><h3>Opening hours</h3><p>Every day, 10:00 am – 9:00 pm</p></div><div><h3>Get in touch</h3><a href="https://wa.me/919784329999">+91 97843 29999 ↗</a><a href="mailto:opticalplanet9999@gmail.com">opticalplanet9999@gmail.com ↗</a><nav class="social-links" aria-label="Social media and contact">SOCIALS</nav></div></div>
+ <a class="storefront-photo" href="images/store/basni-entrance.webp" aria-label="View the Optical Planet entrance photograph full size">
+   <img src="images/store/basni-entrance.webp" srcset="images/store/basni-entrance-480.webp 480w, images/store/basni-entrance.webp 960w" sizes="auto, (max-width: 760px) 92vw, (max-width: 1099px) 45vw, 30vw" width="960" height="1280" loading="lazy" decoding="async" alt="Optical Planet’s grey sign above the glass entrance on Madhuban Main Road in Basni">
+   <span aria-hidden="true">View entrance photo ↗</span>
+ </a>
  <details class="store-map" id="store-map" open><summary>Optical Planet location map</summary>MAP</details>
  </div></section>'''.replace('WHATSAPP',whatsapp).replace('DIRECTIONS',directions).replace('MAP',element('//*[@class="visit__map"]/iframe') + element('//*[@class="visit__map"]/figcaption/a')).replace('SOCIALS',socials)
 def image_dimensions(match):

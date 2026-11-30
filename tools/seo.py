@@ -24,7 +24,7 @@ PAGE_NAMES = {
 }
 
 # Photographs already shown on the corresponding shop or guide pages.
-SHOP_PHOTO = ('images/optimised/photo-7.webp', 'Spectacles, a cleaning cloth and an Optical Planet case')
+SHOP_PHOTO = ('images/store/basni-entrance.webp', 'The Optical Planet sign above the Basni shop entrance')
 PREVIEWS = {
     'try-on.html': ('images/catalogue/tr90-9519.webp', 'Front view of the TR90 9519 optical frame'),
     'index.html': SHOP_PHOTO,
@@ -51,6 +51,9 @@ def make_preview(site, source):
         if source.startswith(('images/catalogue/', 'images/frames/', 'images/optimised/')):
             item = ImageOps.contain(image.convert('RGBA'), preview.size, Image.Resampling.LANCZOS)
             preview.paste(item, ((1200 - item.width) // 2, (630 - item.height) // 2), item)
+        elif source == SHOP_PHOTO[0]:
+            # The lettering is at the top of this portrait, above the glass doors.
+            preview = ImageOps.fit(image.convert('RGB'), preview.size, Image.Resampling.LANCZOS, centering=(.5, .05))
         else:
             preview = ImageOps.fit(image.convert('RGB'), preview.size, Image.Resampling.LANCZOS)
         preview.save(site / destination, quality=85, optimize=True)
