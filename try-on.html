@@ -77,31 +77,38 @@
       </figcaption>
     </figure>
     <div class="try-controls" hidden>
-      <label for="try-frame">Choose a frame</label><select id="try-frame"><option value="tr90-9519" data-kind="Optical" data-size="51 16 142"
+      <label for="try-frame">Choose a frame</label><select id="try-frame"><option value="tr90-9519" data-kind="Optical" data-size="51 16 142" data-estimated-front-mm="134.9"
             data-colour="Ink black" data-shape="Soft square">TR90 9519</option><option value="montblanc-0254" data-kind="Sun" data-size=""
-            data-colour="Blue / amber" data-shape="Square">Montblanc 0254</option><option value="tr90-9502" data-kind="Optical" data-size="51 16 142"
+            data-colour="Blue / amber" data-shape="Square">Montblanc 0254</option><option value="tr90-9502" data-kind="Optical" data-size="51 16 142" data-estimated-front-mm="134.6"
             data-colour="Cherry red" data-shape="Soft square">TR90 9502</option><option value="tom-ford-0278" data-kind="Sun" data-size=""
-            data-colour="Black" data-shape="Double bridge">Tom Ford 0278</option><option value="tr90-9522" data-kind="Optical" data-size="51 14 140"
-            data-colour="Pale green" data-shape="Soft square">TR90 9522</option><option value="tr90-9524" data-kind="Optical" data-size="50 15 140"
+            data-colour="Black" data-shape="Double bridge">Tom Ford 0278</option><option value="tr90-9522" data-kind="Optical" data-size="51 14 140" data-estimated-front-mm="130.1"
+            data-colour="Pale green" data-shape="Soft square">TR90 9522</option><option value="tr90-9524" data-kind="Optical" data-size="50 15 140" data-estimated-front-mm="131.9"
             data-colour="Ink black" data-shape="Cat-eye">TR90 9524</option><option value="marc-jacobs-300" data-kind="Sun" data-size=""
-            data-colour="Black gradient" data-shape="Oversized square">Marc Jacobs 300</option><option value="tr90-9526" data-kind="Optical" data-size="51 18 142"
-            data-colour="Warm brown" data-shape="Soft square">TR90 9526</option><option value="tr90-9503" data-kind="Optical" data-size="51 16 142"
-            data-colour="Charcoal" data-shape="Soft square">TR90 9503</option><option value="tr90-9500" data-kind="Optical" data-size="50 16 140"
-            data-colour="Amber brown" data-shape="Soft square">TR90 9500</option><option value="tr90-9532" data-kind="Optical" data-size="50 16 140"
-            data-colour="Chestnut" data-shape="Soft square">TR90 9532</option><option value="tr90-9523" data-kind="Optical" data-size="50 15 140"
+            data-colour="Black gradient" data-shape="Oversized square">Marc Jacobs 300</option><option value="tr90-9526" data-kind="Optical" data-size="51 18 142" data-estimated-front-mm="139.6"
+            data-colour="Warm brown" data-shape="Soft square">TR90 9526</option><option value="tr90-9503" data-kind="Optical" data-size="51 16 142" data-estimated-front-mm="134.5"
+            data-colour="Charcoal" data-shape="Soft square">TR90 9503</option><option value="tr90-9500" data-kind="Optical" data-size="50 16 140" data-estimated-front-mm="132.3"
+            data-colour="Amber brown" data-shape="Soft square">TR90 9500</option><option value="tr90-9532" data-kind="Optical" data-size="50 16 140" data-estimated-front-mm="132.1"
+            data-colour="Chestnut" data-shape="Soft square">TR90 9532</option><option value="tr90-9523" data-kind="Optical" data-size="50 15 140" data-estimated-front-mm="131.3"
             data-colour="Warm brown" data-shape="Soft square">TR90 9523</option></select>
       <p id="try-measurements" hidden></p>
       <div class="model-shortlist" data-model-keys="tr90-9519 montblanc-0254 tr90-9502 tom-ford-0278 tr90-9522 tr90-9524 marc-jacobs-300 tr90-9526 tr90-9503 tr90-9500 tr90-9532 tr90-9523" hidden><button type="button" class="save-frame shop-button" data-save="tr90-9519" data-title="TR90 9519" aria-pressed="false" aria-label="Save TR90 9519 to shortlist" title="Save TR90 9519 to shortlist" hidden><i class="bookmark" aria-hidden="true"></i><span>Save frame</span></button><a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
-      <p id="sun-front-note" hidden>Approximate front view reconstructed from the angled catalogue photo.</p>
+      <p id="sun-front-note" hidden>Approximate size and front view. The supplier provides an angled photo without frame measurements.</p>
       <div id="adjust-fit" hidden>
         <label for="try-size">Frame scale <output for="try-size" id="try-scale">100%</output></label>
         <input type="range" id="try-size" min="75" max="130" value="100" step="1">
+        <details id="pd-fit" hidden>
+          <summary>Use my pupillary distance</summary>
+          <label for="try-pd">Distance PD (mm)</label>
+          <input id="try-pd" type="number" inputmode="decimal" min="35" max="90" step="any" autocomplete="off" placeholder="63" aria-describedby="pd-help pd-error">
+          <p id="pd-help">Enter the total distance between your pupils from your prescription. Leave blank to use the 63 mm estimate.</p>
+          <p id="pd-error" hidden>Use a total distance PD between 35 and 90 mm. The preview uses 63 mm until then.</p>
+        </details>
       </div>
       <div class="try-tools">
         <button type="button" class="shop-button" id="place-eyes" hidden>Mark eye positions</button>
         <button type="button" class="shop-button" id="clear-source" hidden>Clear photo</button>
       </div>
-      <p class="try-note">Appearance preview. Check the physical fit and size in store.</p>
+      <p class="try-note">Face straight ahead for the closest size estimate. Check the physical fit in store.</p>
     </div>
   </div>
 </section>

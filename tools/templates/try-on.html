@@ -35,16 +35,23 @@
       <label for="try-frame">Choose a frame</label><select id="try-frame">FRAME_OPTIONS</select>
       <p id="try-measurements" hidden></p>
       <div class="model-shortlist" data-model-keys="FRAME_KEYS" hidden>SAVE_BUTTON<a href="catalogue.html#shortlist">My shortlist (<span data-saved-count>0</span>)</a></div>
-      <p id="sun-front-note" hidden>Approximate front view reconstructed from the angled catalogue photo.</p>
+      <p id="sun-front-note" hidden>Approximate size and front view. The supplier provides an angled photo without frame measurements.</p>
       <div id="adjust-fit" hidden>
         <label for="try-size">Frame scale <output for="try-size" id="try-scale">100%</output></label>
         <input type="range" id="try-size" min="75" max="130" value="100" step="1">
+        <details id="pd-fit" hidden>
+          <summary>Use my pupillary distance</summary>
+          <label for="try-pd">Distance PD (mm)</label>
+          <input id="try-pd" type="number" inputmode="decimal" min="35" max="90" step="any" autocomplete="off" placeholder="63" aria-describedby="pd-help pd-error">
+          <p id="pd-help">Enter the total distance between your pupils from your prescription. Leave blank to use the 63 mm estimate.</p>
+          <p id="pd-error" hidden>Use a total distance PD between 35 and 90 mm. The preview uses 63 mm until then.</p>
+        </details>
       </div>
       <div class="try-tools">
         <button type="button" class="shop-button" id="place-eyes" hidden>Mark eye positions</button>
         <button type="button" class="shop-button" id="clear-source" hidden>Clear photo</button>
       </div>
-      <p class="try-note">Appearance preview. Check the physical fit and size in store.</p>
+      <p class="try-note">Face straight ahead for the closest size estimate. Check the physical fit in store.</p>
     </div>
   </div>
 </section>

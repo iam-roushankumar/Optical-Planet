@@ -19,6 +19,22 @@ OPTICAL_BROWS = {
     '9532': (7, 93, [15.0, 14.5, 14.6, 15.6, 19.0, 19.8], 40),
 }
 
+# Horizontal span from the outside edge of the left lens opening to the
+# outside edge of the right opening, as a fraction of each trimmed overlay.
+LENS_OPENING_SPAN = {
+    '9500': .8765, '9502': .8766, '9503': .8770, '9519': .8745,
+    '9522': .8918, '9523': .8757, '9524': .8720, '9526': .8599,
+    '9532': .8784,
+}
+
+
+def estimated_front_mm(model):
+    span = LENS_OPENING_SPAN.get(model['code'])
+    if not span or not model.get('size'):
+        return None
+    lens, bridge, _temple = model['size']
+    return (2 * lens + bridge) / span
+
 
 def optical_front(source, model):
     rgb = np.asarray(source.convert('RGB'), dtype=float)

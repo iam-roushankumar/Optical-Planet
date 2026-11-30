@@ -6,7 +6,7 @@ from catalogue_tools import catalogue_tools
 from customer_care import care_entry, contact_lens_page, eye_care_page, eye_test_page, store_panel, supplies
 from seo import page_head
 from vision import power_preview, with_power_preview
-from try_on import make_overlays
+from try_on import estimated_front_mm, make_overlays
 
 def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq, visit, footer, dialog, dimensions, business, directions, credits):
     make_photos(original,stage)
@@ -99,7 +99,9 @@ def render_shop(stage, original, intro, finder, lab, brands, exam, archive, faq,
     for key in display_order:
         model = by_key[key]
         size = ' '.join(map(str, model.get('size', ())))
-        frame_options.append(f'''<option value="{key}" data-kind="{model['kind']}" data-size="{size}"
+        front_mm = estimated_front_mm(model)
+        front_attr = f' data-estimated-front-mm="{front_mm:.1f}"' if front_mm is not None else ''
+        frame_options.append(f'''<option value="{key}" data-kind="{model['kind']}" data-size="{size}"{front_attr}
             data-colour="{escape(model['colour'], quote=True)}" data-shape="{escape(model['shape'], quote=True)}">{escape(model['title'])}</option>''')
     fitting_room = (original / 'tools/templates/try-on.html').read_text(encoding='utf-8')
     page('try-on.html', 'Virtual Frame Try-On | Optical Planet', 'Try optical frames and sunglasses on your face using a camera or photo. Compare catalogue models privately on your device.',

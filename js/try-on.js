@@ -6,6 +6,12 @@
   const preview = $('sample-frame');
   const select = $('try-frame');
   const size = $('try-size');
+  const pd = $('try-pd');
+  const pdFit = $('pd-fit');
+  const defaultPdMm = 63;
+  const unmeasuredWidthRatio = 2.12;
+  // Measured pupil-to-pupil distance as a percentage of the sample photo width.
+  const sampleEyeSpanPercent = 18.2;
   const camera = $('use-camera');
   const file = $('face-photo');
   const clear = $('clear-source');
@@ -14,15 +20,28 @@
   const sample = document.querySelector('.try-sample');
   const freeze = $('freeze-view');
   let source, stream, video, eyes, marking, frame, detector;
+  let frameToEyeSpan;
   let cameraPending = false;
   let session = 0, frameRequest = 0, animation, detectionTimer;
 
   function say(text) {
     if (status.textContent !== text) status.textContent = text;
   }
+  function updateSizing() {
+    const frontMm = Number(select.selectedOptions[0].dataset.estimatedFrontMm);
+    const valid = pd.validity.valid;
+    const personalPd = valid && pd.value ? pd.valueAsNumber : defaultPdMm;
+    frameToEyeSpan = frontMm > 0 ? frontMm / personalPd : unmeasuredWidthRatio;
+    const sampleRatio = frontMm > 0 ? frontMm / defaultPdMm : unmeasuredWidthRatio;
+    preview.style.width = (sampleEyeSpanPercent * sampleRatio) + '%';
+    pdFit.hidden = !(frontMm > 0);
+    pd.setAttribute('aria-invalid', String(!valid));
+    $('pd-error').hidden = valid;
+  }
   function chooseFrame() {
     const option = select.selectedOptions[0];
     const key = option.value;
+    updateSizing();
     $('try-model-link').href = 'frames/' + key + '.html';
     $('try-model-name').textContent = option.text;
     $('try-colour').textContent = option.dataset.shape + ' · ' + option.dataset.colour;
@@ -66,7 +85,7 @@
   document.querySelector('.try-controls').hidden = false;
   document.querySelector('.try-step').hidden = false;
 
-  function stop() {
+  function stop({keepFit = false} = {}) {
     ++session;
     cancelAnimationFrame(animation);
     clearTimeout(detectionTimer);
@@ -81,8 +100,13 @@
     $('try-mode').textContent = 'Sample portrait';
     cameraPending = false;
     camera.textContent = 'Use camera';
-    size.value = '100';
-    $('try-scale').textContent = '100%';
+    if (!keepFit) {
+      size.value = '100';
+      $('try-scale').textContent = '100%';
+      pd.value = '';
+      pdFit.open = false;
+      updateSizing();
+    }
     file.value = '';
     say('');
   }
@@ -116,12 +140,12 @@
     if (eyes && frame) {
       const [a, b] = eyes;
       const dx = b.x - a.x, dy = b.y - a.y;
-      const scale = Math.hypot(dx,dy) * 2.12 * Number(size.value) / 100;
-      const height = scale * frame.naturalHeight / frame.naturalWidth;
+      const frameWidth = Math.hypot(dx,dy) * frameToEyeSpan * Number(size.value) / 100;
+      const height = frameWidth * frame.naturalHeight / frame.naturalWidth;
       ctx.save();
       ctx.translate((a.x+b.x)/2, (a.y+b.y)/2);
       ctx.rotate(Math.atan2(dy,dx));
-      ctx.drawImage(frame, -scale/2, -height*.44, scale, height);
+      ctx.drawImage(frame, -frameWidth/2, -height*.44, frameWidth, height);
       ctx.restore();
     }
     if (marking) {
@@ -281,19 +305,17 @@
     } finally { URL.revokeObjectURL(local); }
   });
   size.addEventListener('input', () => { $('try-scale').textContent = size.value+'%'; paint(); });
+  pd.addEventListener('input', () => { updateSizing(); paint(); });
 
   function freezeCamera() {
     const aligned = eyes;
-    const scale = size.value;
     const still = document.createElement('canvas');
     still.width = canvas.width;
     still.height = canvas.height;
     drawSource(still.getContext('2d'), still.width, still.height);
-    stop();
+    stop({keepFit: true});
     startSource(still, still.width, still.height);
     eyes = aligned;
-    size.value = scale;
-    $('try-scale').textContent = scale + '%';
     $('adjust-fit').hidden = !eyes;
     paint();
   }
