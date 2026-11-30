@@ -75,6 +75,16 @@
 }
 .storefront-photo:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
 #basni-storefront .plate__media img { object-position: center top; }
+:is(.storefront-photo, #basni-storefront .archive__open) img {
+  filter: grayscale(1);
+  transition: filter .35s ease, transform .6s var(--ease);
+}
+:is(.storefront-photo, #basni-storefront .archive__open):is(:focus-visible, :active) img {
+  filter: grayscale(0);
+}
+@media (any-hover: hover) {
+  :is(.storefront-photo, #basni-storefront .archive__open):hover img { filter: grayscale(0); }
+}
 @media (min-width: 761px) {
   .store-address .visit-layout {
     grid-template-areas: "intro photo" "info photo" "map map";
